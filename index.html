@@ -1920,8 +1920,8 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     }
     /* Bereiche überlagern sich nie: neben dem stärksten bleibt höchstens, was ihm an Deckkraft übrig lässt (verhindert halbtransparente Mischungen) */
     for (const e of all) {
-      if (e.id !== bestId) e.o = Math.min(e.o, 1 - best);
-      e.c.el.style.opacity = e.o.toFixed(3);
+      if (e.id !== bestId) e.o = Math.min(e.o, Math.max(0, 1 - best * 3));   /* Nachbarn verschwinden früh: kein Durchscheinen eines anderen Bereichs */
+      e.c.el.style.opacity = Math.max(0, (e.o - .3) / .7).toFixed(3);   /* erst ab deutlicher Überdeckung sichtbar: nur leicht gestreifte Bereiche scheinen nicht durch */
       e.c.el.classList.toggle('open', e.o > .6);
       e.c.el.classList.toggle('calibrating', calib.on && calib.id === e.id);
     }
