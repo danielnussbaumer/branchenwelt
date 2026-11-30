@@ -465,7 +465,7 @@ body.map-entering .sm-copy,body.map-entering .sm-head{opacity:0}
 .sm-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.85rem;max-width:780px;margin:0 auto}
 .sm-chip::before{content:"";position:absolute;inset:-1px;border:1px solid #EFF2F5;border-radius:inherit;mix-blend-mode:multiply;pointer-events:none;transition:border-color .35s}
 .sm-chip{position:relative;padding:.8rem 1.4rem;border:1px solid #fff;border-radius:999px;background:#fff;font:500 .85rem var(--sm-font);color:var(--sm-ink);transition:transform .4s var(--sm-ease),background .35s,color .35s,border-color .35s;cursor:pointer}
-@media (hover:hover){.sm-chip:hover{transform:translateY(-3px) scale(1.04);background:var(--sm-blue);color:#fff;border-color:var(--sm-blue)}.sm-chip:hover::before{border-color:transparent}}
+@media (hover:hover){.sm-chip:hover{transform:scale(1.04)}}
 
 /* Events */
 .sm-events{padding:clamp(60px,8vw,100px) 0 40px}
