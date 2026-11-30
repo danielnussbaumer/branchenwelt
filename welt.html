@@ -1382,9 +1382,9 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   /* Erweiterte Welt: Umland (Felder, Wälder, Berge, Meer) hinter der Kachel, 3x so gross wie die Szene */
   const umland = document.createElement('img');
   umland.src = IMG_DIR + nsrc('umland.svg'); umland.alt = ''; umland.decoding = 'async'; umland.setAttribute('aria-hidden', 'true');
-  umland.style.cssText = 'position:absolute;left:-100%;top:-100%;width:300%;height:300%;max-width:none;z-index:-1';
-  world.appendChild(umland);
+  umland.style.cssText = 'position:absolute;left:-100%;top:-100%;width:300%;height:300%;max-width:none;z-index:1';
   world.appendChild(base);
+  world.appendChild(umland);
 
   /* Wolken: weiches Rauschen (feTurbulence) in einer Ellipse, reines SVG, per SMIL bewegt */
   let sky = null;
