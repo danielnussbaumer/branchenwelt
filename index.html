@@ -1517,15 +1517,17 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   /* Fahrzeuge fahren in Dauerschleife: einblenden, fahren (Bus hält am Kreuzungspunkt), ausfahren, kurze Pause. [Zeit s, Position, Deckkraft] + Easing je Abschnitt */
   const LIN = '0 0 1 1', OUT = '.25 .4 .45 1', IN = '.6 0 .9 .6', EAS = '.35 .1 .65 .9';
   [
-    ['bus', [1736, 1022, 43, 38], 4, [[0, [-129, -76], 0], [.8, [-129, -76], 1], [17, [0, 0], 1], [21, [0, 0], 1], [22.2, [0, 0], 0], [26, [0, 0], 0]], [LIN, OUT, LIN, LIN, LIN], [0, 0]],
+    ['bus', [1736, 1022, 43, 38], 4, [[0, [-28, -17], 0], [.8, [-28, -17], 1], [11, [0, 0], 1], [15, [0, 0], 1], [16.2, [0, 0], 0], [20, [0, 0], 0]], [LIN, OUT, LIN, LIN, LIN], [0, 0]],
     ['van', [1573, 1136, 22, 16], 3.5, [[0, [-110, 64], 0], [.8, [-110, 64], 1], [17, [60, -35], 1], [17.8, [60, -35], 0], [24, [60, -35], 0]], [LIN, EAS, LIN, LIN], [60, -35]],
     ['taxi', [1201, 772, 10, 8], 6, [[0, [44, -22], 0], [.8, [44, -22], 1], [12.5, [-62, 31], 1], [13.3, [-62, 31], 0], [20, [-62, 31], 0]], [LIN, EAS, LIN, LIN], [-62, 31]]
-  ].forEach(([k, b, t0, kf, sp, rest]) => {
+  ].forEach(([k, b, t0, kf0, sp, rest0]) => {
+    const OFS = { bus: [-4, 7] }[k] || [0, 0];   /* Feinabstimmung auf die Strassenmitte */
+    const kf = kf0.map((q) => [q[0], [q[1][0] + OFS[0], q[1][1] + OFS[1]], q[2]]), rest = [rest0[0] + OFS[0], rest0[1] + OFS[1]];
     const all = kf.map((q) => q[1]);
     const pad = 12, x0 = Math.min(...all.map((q) => b[0] + q[0])) - pad, y0 = Math.min(...all.map((q) => b[1] + q[1])) - pad;
     const w = Math.max(...all.map((q) => b[0] + q[0])) - x0 + b[2] + pad, h = Math.max(...all.map((q) => b[1] + q[1])) - y0 + b[3] + pad;
     const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    e.setAttribute('viewBox', x0 + ' ' + y0 + ' ' + w + ' ' + h); e.setAttribute('aria-hidden', 'true'); e.setAttribute('class', 'mv');
+    e.setAttribute('viewBox', x0 + ' ' + y0 + ' ' + w + ' ' + h); e.setAttribute('aria-hidden', 'true'); e.setAttribute('class', 'mv lp');
     const st = e.style;
     st.left = (x0 / 2880 * 100) + '%'; st.top = (y0 / 1800 * 100) + '%';
     st.width = (w / 2880 * 100) + '%'; st.height = (h / 1800 * 100) + '%';
@@ -2496,6 +2498,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   document.getElementById('exit').addEventListener('click', () => { if (window.__closeMap) window.__closeMap(); });
   window.__mapApi = {
     ready, playIntro, loadDetails, fromHash,
+    restartVeh() { world.querySelectorAll('svg.lp').forEach((v) => { try { v.setCurrentTime(0); } catch (_) {} }); },
     homeRect() { return { x: L.cam.tx, y: L.cam.ty, w: L.w0 * L.cam.s, h: L.h0 * L.cam.s }; },
     playPops() {
       const root = document.body;
@@ -2654,6 +2657,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       if (my !== opening || !mv.classList.contains('show')) { if (m) m.remove(); return; }
       loadEl.classList.remove('on');
       api.reset();
+      api.restartVeh();
       mv.classList.add('live');
       if (!direct) api.playPops(); else api.loadDetails();
       api.fromHash();
