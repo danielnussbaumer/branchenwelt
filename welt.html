@@ -2445,12 +2445,19 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   chrome();
   fromHash();
 
+  /* Aufpopp-Reihenfolge: von oben nach unten (nach Position der Buttons), statt nach Listenreihenfolge */
+  function popOrder() {
+    const hs = [...world.querySelectorAll(':scope > .hs')];
+    const top = (b) => { const t = parseFloat(b.style.top); return isNaN(t) ? b.getBoundingClientRect().top : t; };
+    hs.sort((a, b) => top(a) - top(b)).forEach((b, i) => b.style.setProperty('--i', i));
+  }
+
   /* ---------- Intro: Kamerafahrt aus der Landschaft heraus, dann poppen die Buttons nacheinander auf ---------- */
   function playIntro() {
     if (reduced) { loadDetails(); return; }
     const root = document.body, T = 3800;
     root.classList.add('intro');
-    world.querySelectorAll(':scope > .hs').forEach((b, i) => b.style.setProperty('--i', i));
+    popOrder();
     camAt({ s: 7, nx: .5, ny: .5, vx: .5, vy: .5 }, false);
     world.style.opacity = '0';
     void world.offsetWidth;
@@ -2477,7 +2484,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     homeRect() { return { x: L.cam.tx, y: L.cam.ty, w: L.w0 * L.cam.s, h: L.h0 * L.cam.s }; },
     playPops() {
       const root = document.body;
-      world.querySelectorAll(':scope > .hs').forEach((b, i) => b.style.setProperty('--i', i));
+      popOrder();
       root.classList.add('intro-m');
       setTimeout(() => { root.classList.remove('intro-m'); loadDetails(); }, 3000);
     },
