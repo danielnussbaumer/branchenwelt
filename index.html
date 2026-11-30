@@ -1869,9 +1869,11 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
 
   /* Detailbilder öffnen sich, sobald ihr Bereich einen grossen Teil des Bildschirms füllt */
   let active = '';
+  let lastBest = [];
   let calib = { on: false, id: '' };
   function updateDetails(cam = L.cam) {
     let best = 0, bestId = '';
+    const all = [];
     for (const c of CLUSTERS) {
       const R = region(c);
       const x0 = cam.tx + R.x / SW * L.w0 * cam.s, x1 = x0 + R.w / SW * L.w0 * cam.s;
@@ -1880,14 +1882,20 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       // Fläche ODER Breite/Höhe: im Hochformat (Handy) füllt ein Bereich selten die Fläche, aber die Breite
       const cov = (ox * oy) / (VW * VH), wid = Math.max(ox / VW, oy / VH);
       const o = Math.max(smooth(.2, .45, cov), smooth(.5, .8, wid));
-      c.el.style.opacity = o.toFixed(3);
-      c.el.classList.toggle('open', o > .6);
-      c.el.classList.toggle('calibrating', calib.on && calib.id === c.id);
+      all.push({ c, id: c.id, o });
       if (o > best) { best = o; bestId = c.id; }
+    }
+    /* Bereiche überlagern sich nie: neben dem stärksten bleibt höchstens, was ihm an Deckkraft übrig lässt (verhindert halbtransparente Mischungen) */
+    for (const e of all) {
+      if (e.id !== bestId) e.o = Math.min(e.o, 1 - best);
+      e.c.el.style.opacity = e.o.toFixed(3);
+      e.c.el.classList.toggle('open', e.o > .6);
+      e.c.el.classList.toggle('calibrating', calib.on && calib.id === e.id);
     }
     world.classList.toggle('indetail', best > .6);
     world.classList.toggle('fading', best > .3);
     world.style.setProperty('--dv', best.toFixed(3));
+    lastBest = all;
     if (sky) { /* Wolken liegen nur in der Übersicht über der Karte und blenden beim Hineinzoomen aus */
       const hs = homeCam().s || 1;
       sky.style.opacity = Math.max(0, Math.min(.99, 1 - (cam.s / hs - 1) * 1.6)).toFixed(3);
@@ -2013,6 +2021,8 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       if (busy) return;
       syncCard();
       const a = updateDetails();
+      assist(null);
+      if (busy) return;
       if (a !== cur) {
         cur = a; chrome();
         try { history.replaceState(null, '', cur ? '#karte-' + cur : '#karte'); } catch (_) {}
@@ -2219,11 +2229,27 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
 
   /* ---------- Zoomen (Mausrad, Trackpad, Pinch) ---------- */
   function zoomAt(px, py, factor, mode) {
+    if (busy) return;
     const s0 = L.cam.s, s1 = Math.min(MAX_ZOOM, Math.max(1, s0 * factor));
     if (s1 === s0) return;
     const r = s1 / s0;
     L.cam = clamp({ s: s1, tx: px - (px - L.cam.tx) * r, ty: py - (py - L.cam.ty) * r });
-    paint(mode); updateDetails(); afterManual();
+    paint(mode); updateDetails(); assist(s1 > s0); afterManual();
+  }
+  /* Zoomhilfe: Beginnt ein Bereich einzublenden, zoomt die Karte von selbst bis zu seinem Endpunkt (bzw. zurück zur Übersicht), damit nie eine halbtransparente Mischung stehen bleibt */
+  function assist(zin) {
+    if (busy || calib.on || focused || reduced) return;
+    const part = lastBest.filter((c) => c.o > .02 && c.o < .98).sort((a, b) => b.o - a.o)[0];
+    if (!part) return;
+    const { o, id } = part;
+    let to = null;
+    if (zin === true) { if (o >= .1) to = id; }
+    else if (zin === false) { if (o < .92 && (cur === id || o >= .1)) to = ''; }
+    else if (o >= .4) to = id; else if (o >= .1) to = '';
+    if (to === null) return;
+    if (to !== '' && cur === to) cur = '';
+    loadDetails();
+    go(to);
   }
   stage.addEventListener('wheel', (e) => {
     e.preventDefault();
