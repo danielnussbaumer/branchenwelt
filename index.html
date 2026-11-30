@@ -160,6 +160,7 @@ body[data-card="open"] .hint,body[data-card="peek"] .hint,body[data-view]:not([d
 @media (prefers-reduced-motion:reduce){
   .hs.pulse::before{animation:none;display:none}
   .hs.pill{transition:none}
+  #stage .vig,.vig-m{display:none}   /* Test: Die Verlaufs-Ebene über der Karte könnte iOS zum niedrig aufgelösten Rastern der Welt zwingen */
   .lb{display:none}   /* animierte Ebenen (Pistenlichter) zwingen iOS, die ganze Welt als niedrig aufgelöste Ebene zu rastern → alles unscharf */
 }
 
