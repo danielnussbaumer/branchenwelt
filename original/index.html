@@ -181,20 +181,7 @@ body.sw-in:not([data-card="open"]):not([data-card="peek"]) .chips{animation:chip
 body.sw-in .world .hs{animation:hsin .8s ease .1s backwards}
 @keyframes hsin{from{opacity:0}}
 .detail{z-index:3}
-body.night{--paper:#0f1115;--sky:radial-gradient(120% 90% at 50% 38%,#1c1f27 0%,#14161c 55%,#0b0c10 100%);--ink:#ececf1;--ink-soft:#a3a8b5;--chip:#262a33}
-body.night .chip{background:#262a33;color:#ececf1;box-shadow:0 2px 10px rgba(0,0,0,.45)}
-body.night .chip[aria-current="true"]{background:var(--blue);color:#fff}
-body.night .card{color:#ececf1;background:rgba(26,28,34,.94);box-shadow:0 0 0 .5px rgba(255,255,255,.10),0 2px 6px rgba(0,0,0,.4),0 24px 60px -8px rgba(0,0,0,.65)}
-body.night .grab::before{background:rgba(255,255,255,.28)}
-body.night .grab:active::before{background:rgba(255,255,255,.5)}
-body.night .card-x{background:#343842;color:#ececf1}
-body.night .fbody p{color:#b9bdc8}
-body.night .media{box-shadow:0 0 0 .5px rgba(255,255,255,.10),0 6px 20px rgba(0,0,0,.4)}
-body.night .media.nophoto{background:linear-gradient(135deg,#2a2e38,#1f222a);color:#8d94a3;box-shadow:0 0 0 .5px rgba(255,255,255,.08)}
-body.night .dusk{background:#0f1115}
-body.night #mapview{background:#0f1115}
-body.night #stage .vig,body.night .vig-m{background:radial-gradient(ellipse 78% 74% at 50% 50%,rgba(8,9,12,0) 40%,rgba(8,9,12,.4) 74%,rgba(8,9,12,.8) 100%)}
-@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){body.night .card{background:#1a1c22}}
+body.night{--paper:#0b1633;--sky:radial-gradient(120% 90% at 50% 38%,#1d2f5c 0%,#122044 55%,#0a1330 100%);--ink:#e9effd;--ink-soft:#a9b6d8;--chip:#1e2c52}
 #stage{transition:background-color .7s ease}
 .clouds{transition:opacity .5s ease,visibility 0s}
 body.night .clouds{opacity:0!important;visibility:hidden}
@@ -580,7 +567,7 @@ body.map-entering .sm-copy,body.map-entering .sm-head{opacity:0}
 /* Karten-Overlay */
 #mapview{position:fixed;inset:0;z-index:1000;background:#e9f2f8;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s .55s}
 body:not(.night) #mapview{--paper:#142318;--sky:radial-gradient(120% 90% at 50% 38%,#27422f 0%,#1a2e22 52%,#0e1a13 100%);--ink:#eaf2ec;--ink-soft:#a9c0b0;--chip:#24412f;background:#142318}
-
+body.night #mapview{background:#0b1633}
 #mapview.show{opacity:1;visibility:visible;transition:opacity .55s ease}
 #mapview:not(.live) #stage,#mapview:not(.live) .chrome,#mapview:not(.live) .hint,#mapview:not(.live) .chips,#mapview:not(.live) .nbtn{visibility:hidden}
 .sm-load{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:#fff;opacity:0;pointer-events:none;transition:opacity .4s}
