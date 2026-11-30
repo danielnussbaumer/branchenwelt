@@ -63,7 +63,7 @@ button{font:inherit;color:inherit}
 body[data-card="open"] .world>.hs,body[data-card="peek"] .world>.hs{visibility:hidden;pointer-events:none}
 .hs:focus-visible{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--blue);outline:none}
 .world.zooming .hs.pulse::before{animation:none!important;opacity:0}
-.hs.pulse::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 6px rgba(0,114,186,.16);will-change:opacity;animation:ring 3.6s ease-out infinite;pointer-events:none}
+.hs.pulse::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 6px rgba(0,114,186,.16);animation:ring 3.6s ease-out infinite;pointer-events:none}
 @keyframes pop{0%{opacity:0;translate:0 36px;scale:.2}60%{opacity:1;translate:0 -4px;scale:1.12}100%{translate:0 0;scale:1}}
 @keyframes fadein{from{opacity:0}}
 .intro .world>.hs{animation:pop 900ms cubic-bezier(.3,.7,.3,1) calc(3600ms + var(--i,0) * 110ms) backwards}
@@ -154,7 +154,7 @@ body[data-card="open"] .hint,body[data-card="peek"] .hint,body[data-view]:not([d
   .hint{bottom:calc(60px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){
-  .hs.pulse::before{animation:none}
+  .hs.pulse::before{animation:none;display:none}
 }
 
 .mv{position:absolute;overflow:visible;pointer-events:none}
