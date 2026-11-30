@@ -156,6 +156,7 @@ body[data-card="open"] .hint,body[data-card="peek"] .hint,body[data-view]:not([d
 @media (prefers-reduced-motion:reduce){
   .hs.pulse::before{animation:none;display:none}
   .hs.pill{transition:none}
+  .lb{display:none}   /* animierte Ebenen (Pistenlichter) zwingen iOS, die ganze Welt als niedrig aufgelöste Ebene zu rastern → alles unscharf */
 }
 
 .mv{position:absolute;overflow:visible;pointer-events:none}
@@ -1659,7 +1660,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     let busy = false;
     const swap = (on) => {
       document.body.classList.toggle('night', on);
-      sharpOff(); setTimeout(() => { if (mobile() && L.cam.s > 1.15) sharpDraw(); }, 900);
+      sharpOff();
       world.querySelectorAll('img').forEach((im) => {
         const u = im.getAttribute('src') || '';
         if (/(landscape_v|fertigung|prozess|sicherheit|enabling)(_n)?\.svg$/.test(u)) im.src = u.replace(/(_n)?\.svg$/, on ? '_n.svg' : '.svg');
@@ -1941,7 +1942,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     void world.offsetWidth;
     world.style.transition = t;
     pillsReal();
-    if (mobile() && L.cam.s > 1.15 && !(typeof pts !== 'undefined' && pts.size)) sharpDraw(); else sharpOff();
+    sharpOff();
   }
   /* iOS Safari rastert SVG-<img> nur in der Layoutgrösse und skaliert sie beim Zoomen hoch (unscharf).
      In Ruhe (Mobile) zeichnen wir deshalb den sichtbaren Ausschnitt per Canvas in echter Bildschirmauflösung; die Bilder werden dann ausgeblendet. */
