@@ -1270,7 +1270,7 @@ const IMG_DIR = 'img/';
 let NIGHT0 = false; try { NIGHT0 = localStorage.getItem('bw-night') === '1'; } catch (e) {}
 if (NIGHT0) document.body.classList.add('night');
 const nsrc = (f) => document.body.classList.contains('night') ? f.replace('.svg', '_n.svg') : f;
-const SCENE = { src:'landscape_w.svg', w:2880, h:1800, mobileW:2.6, view:[240,254,2339,1409], pad:.08 };
+const SCENE = { src:'landscape_w.svg', w:2880, h:1800, mobileW:2.6, view:[240,254,2339,1409], home:[330,430,2064,1100], pad:.08 };
 
 /* Detailbilder liegen deckungsgleich in der Landschaft.
    place = Lage des Detailbilds in der Landschaft: k = Massstab, x/y = obere linke Ecke (Landschaftspixel).
@@ -1817,7 +1817,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   const L = { w0: 0, h0: 0, cam: { s: 1, tx: 0, ty: 0 } };
   const FT = () => 64, FB = () => 70, FH = () => VH - FT() - FB();
   function fit() {
-    const [vx, vy, vw, vh] = SCENE.view;
+    const [vx, vy, vw, vh] = mobile() ? SCENE.view : SCENE.home;
     let k;
     if (mobile()) { k = (VW * SCENE.mobileW) / vw; if (vh * k > FH() * .96) k = FH() * .96 / vh; }
     else k = Math.min(VW * .96 / vw, FH() * .96 / vh);
@@ -1826,7 +1826,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     scalePills();
   }
   function homeCam() {
-    const [vx, vy, vw, vh] = SCENE.view;
+    const [vx, vy, vw, vh] = mobile() ? SCENE.view : SCENE.home;
     return { s: 1, tx: VW / 2 - (vx + vw / 2) / SW * L.w0, ty: FT() + FH() / 2 - (vy + vh / 2) / SH * L.h0 };
   }
   function clamp(c) {
