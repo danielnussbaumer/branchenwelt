@@ -1853,12 +1853,20 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     c.el = d;
   }
   stage.appendChild(world);
-  let detailsLoaded = false;
-  function loadDetails() {
-    if (detailsLoaded) return; detailsLoaded = true;
-    world.querySelectorAll('.detail img[data-src]').forEach((im) => { im.src = IMG_DIR + nsrc(im.dataset.src); });
+  let detailsLoaded = false, ldT = 0;
+  function loadDetails(only) {
+    if (detailsLoaded) return;
+    const ims = [...world.querySelectorAll('.detail img[data-src]')];
+    const go = (im) => { if (!im._ld) { im._ld = 1; im.src = IMG_DIR + nsrc(im.dataset.src); } };
+    /* Mobile Direktaufruf: nur den Bereich laden, den man sehen will; die übrigen etwas später (schont Speicher, iOS blieb sonst grün) */
+    if (typeof only === 'string' && only && mobile()) {
+      ims.forEach((im) => { if (im.parentNode.dataset.id === only) go(im); });
+      clearTimeout(ldT); ldT = setTimeout(() => { detailsLoaded = true; ims.forEach(go); }, 4000);
+      return;
+    }
+    detailsLoaded = true; clearTimeout(ldT); ims.forEach(go);
   }
-  stage.addEventListener('pointerdown', loadDetails, { once: true });
+  stage.addEventListener('pointerdown', () => loadDetails(), { once: true });
   stage.addEventListener('wheel', loadDetails, { once: true, passive: true });
   if (sky) stage.appendChild(sky);
 
@@ -2140,7 +2148,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   function fromHash(first) {
     if (!/^#karte(-|$)/.test(location.hash)) return;
     const id = location.hash.replace(/^#karte-?/, '');
-    if (byId[id]) loadDetails();
+    if (byId[id]) loadDetails(id);
     if (first === true && byId[id] && mobile()) { show(''); setTimeout(() => { if (location.hash === '#karte' || location.hash === '#karte-' + id) show(id); }, 900); return; }
     show(byId[id] ? id : '');
   }
@@ -2795,7 +2803,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       loadEl.classList.remove('on');
       api.reset();
       mv.classList.add('live');
-      if (!direct) api.playPops(); else api.loadDetails();
+      if (!direct) api.playPops(); else api.loadDetails(location.hash.replace(/^#karte-?/, ''));
       api.fromHash(direct);
       if (m) requestAnimationFrame(() => requestAnimationFrame(() => { m.remove(); if (vm) vm.remove(); }));
       setTimeout(() => body.classList.remove('map-entering'), 400);
