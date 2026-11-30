@@ -34125,12 +34125,12 @@
       <stop offset="0" stop-color="#5272b4"/>
       <stop offset="1" stop-color="#1d3358"/>
     </linearGradient>
-    <image id="image7" width="5" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAGCAYAAAAL+1RLAAAACXBIWXMAAAsSAAALEgHS3X78AAAAP0lEQVQImWPcfNb7/9H7nxgkmDgZdJQ5GFz0NzEynbz1leHNcwaGf/8ZGFz0NzEyMDAwsMjzcTA4aLHBBagAALH/EGHdYIjRAAAAAElFTkSuQmCC"/>
-    <image id="image8" width="5" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAGCAYAAAAL+1RLAAAACXBIWXMAAAsSAAALEgHS3X78AAAAP0lEQVQImWPcfNb7/7H7nxjEmTgZdJQ5GFz0NzEynbz1leH1cwaGf/8ZGFz0NzEyMDAwsMjzcTA4aLHBBagAALGfEGAeUXzRAAAAAElFTkSuQmCC"/>
-    <image id="image9" width="5" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAGCAYAAAAL+1RLAAAACXBIWXMAAAsSAAALEgHS3X78AAAALklEQVQImWNcddzz//p9nxlMNbgYioJ3MTIwMDAwXXrwneH/P0aGB89/MdASAAAjBw5sUGJFHAAAAABJRU5ErkJggg=="/>
-    <image id="image10" width="5" height="6" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAACXBIWXMAAAsSAAALEgHS3X78AAAAP0lEQVQImWPcfNb7/7H7nxjEmTgZdJQ5GFz0NzEynbz1leH1cwaGf/8ZGFz0NzEyMDAwsMjzcTA4aLHBBWgFAAmdEGBZw8DyAAAAAElFTkSuQmCC"/>
-    <image id="image13" width="6" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgzO9IAAAACXBIWXMAAAsSAAALEgHS3X78AAAAQElEQVQImWPcfNb7/7H7nxjEmTgZdJQ5GFz0NzEyMDAwMJ289ZXh9XMGhn//GeCCDAwMDCzyfBwMDlpsKIJUBgAOCRBg3rqw+wAAAABJRU5ErkJggg=="/>
-    <image id="image14" width="5" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAGCAYAAAAL+1RLAAAACXBIWXMAAAsSAAALEgHS3X78AAAAQElEQVQImWNctMPp/+n7PxiEWVgZ1ORZGKLc9jIynbvzg+HdawaG////M0S57WVkYGBgYJHkZWMwU2OGC1ABAAAvrxHHoleyEAAAAABJRU5ErkJggg=="/>
+    <image id="image7" width="5" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAGCAYAAAAL+1RLAAAATklEQVR42m3IsQmAMBBA0X/nicRCyAyOYOH+Xep0Idi5QpSgoI2V5JVP5nV5ylkxetxo5JBEy3FxVwDIIQmADp3hvWOPm/ARmPhTGpr5AtrrEUxNQX11AAAAAElFTkSuQmCC"/>
+    <image id="image8" width="5" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAGCAYAAAAL+1RLAAAATklEQVR42m3IsQmAMBBA0X/nicRCyAyOYOH+Xep0Idi5QpSgoI2V5JVP5nV5ylkxetxo5JBEy3FxVwDIIQmADp3hvWOPm/ARmPhTGpr5AtrrEUxNQX11AAAAAElFTkSuQmCC"/>
+    <image id="image9" width="5" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAGCAYAAAAL+1RLAAAAOUlEQVR42mNUMjX6//7dLwZublaGJ5fuMjIwMDAwffvxh4GBgYHh18+/DDDAyMDAx4AOmBiwAOIFAYiaDQHi9HF7AAAAAElFTkSuQmCC"/>
+    <image id="image10" width="5" height="6" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAT0lEQVR42o3IsQmAMBBA0X/nicRCyAyOYOH+XWq7EOxcIUpQ0MZKLPLKJ+M83fkoGC2uN1KIonk/uQoApBAFQLvG8N6xLavwEhj4Un7U5wNGbxFOX88pVAAAAABJRU5ErkJggg=="/>
+    <image id="image13" width="6" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgzO9IAAAAT0lEQVR42nXJMQqDMABA0ZeYInEQPEOP4ND7b85upbh5BZVgwW6Z6h/fD8/XeG1HkTzkLvlM7wBx20/fAipCbJtkGLJ1XipCoPev6Kbb8QNFTRFMV2bJUAAAAABJRU5ErkJggg=="/>
+    <image id="image14" width="5" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAGCAYAAAAL+1RLAAAAS0lEQVR42m3IoQ2AMBRF0fs+JQFDV2ADwv471CJ/qpiAIigBgyI98mhel+c4K0HGMBqeXFZK5b4AwJMLwPrQEWNg37L4CCb+jIZmvuHcEWISffpYAAAAAElFTkSuQmCC"/>
   </defs>
   <g class="st819">
     <g id="Wasserwege">
@@ -62093,12 +62093,12 @@
       <g>
         <path class="st889" d="M1091.47,982.62c.69-.03,1.26-.45,1.27-.94s-.53-.87-1.23-.85c-.61.02-1.13.36-1.25.77l-1.12.04c-.19,0-.18.29,0,.29l1.11-.04c.07.43.59.75,1.22.72h0Z"/>
         <path class="st3886" d="M1089.39,981.83c0,.19-.43.21-.43,0v-1.47h.43v1.47Z"/>
-        <image class="st819" width="4" height="4" transform="translate(1087 977.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAFCAYAAABirU3bAAAACXBIWXMAAAsSAAALEgHS3X78AAAAFElEQVQImWOIabH53zjH4T8DFQEAZe4EePgEKOsAAAAASUVORK5CYII="/>
+        <image class="st819" width="4" height="4" transform="translate(1087 977.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAFCAYAAABirU3bAAAAJklEQVR42mMUUtb5z87OxPD82gNGBgYGBkYGBj4GZMDEgAYICwAAPqMEJU6oY3QAAAAASUVORK5CYII="/>
       </g>
       <g>
         <path class="st1038" d="M1218.24,941.44c.69-.03,1.26-.45,1.28-.94.01-.49-.54-.87-1.23-.85-.61.02-1.13.36-1.25.77l-1.12.04c-.19,0-.18.29,0,.29l1.11-.04c.07.43.58.75,1.22.72h-.01Z"/>
         <path class="st3876" d="M1216.16,940.65c0,.19-.43.21-.43,0v-1.47h.43v1.47Z"/>
-        <image class="st819" width="4" height="4" transform="translate(1214 936.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAFCAYAAABirU3bAAAACXBIWXMAAAsSAAALEgHS3X78AAAAFElEQVQImWNIbvD93zQz4D8DFQEAcKMEmgrIWTcAAAAASUVORK5CYII="/>
+        <image class="st819" width="4" height="4" transform="translate(1214 936.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAFCAYAAABirU3bAAAAJklEQVR42mMUVjL5z87OxPDs+g1GBgYGBkYGBj4GZMDEgAYICwAAPuMEJc55k1AAAAAASUVORK5CYII="/>
       </g>
       <g>
         <path class="st852" d="M1027.51,869.37c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
@@ -62287,7 +62287,7 @@
       </g>
       <g>
         <path class="st3980" d="M1372.91,1052.84c0,.37-.84.4-.84,0v-2.83h.84v2.83Z"/>
-        <image class="st819" width="7" height="7" transform="translate(1369 1044.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAYAAAA1BOUGAAAACXBIWXMAAAsSAAALEgHS3X78AAAAbElEQVQImcXJQQqCQBiA0W9EwvQOrdq7Eg9QS/G0rqQDtO0GJgpKSqAIM43O766O0Ns+dXvkstiVezWjO59LGpElhQLwPpvDWMFoOJ8OOMeXX4+aZliZ3mCOQhh4v2yfG1VvEYFXaLnGpeKPdg8/KlUajN6NAAAAAElFTkSuQmCC"/>
+        <image class="st819" width="7" height="7" transform="translate(1369 1044.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAYAAAA1BOUGAAAAYElEQVR42p3JMQ6CQBRF0TsfI7HBVbgEE/dfEZYAugyjMwPv0UklBac96fa4WxbvT0Y56K5nnsOYAMI2lpGgvTSYzanUmVKFKjggIm1Zv6LkBYC5WZj6128TdPwT7DieK7PFKHclACG5AAAAAElFTkSuQmCC"/>
       </g>
       <g>
         <path class="st852" d="M1392.71,1074.84c1-.04,1.83-.65,1.85-1.36s-.78-1.26-1.78-1.23c-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
@@ -64053,7 +64053,7 @@
       <g>
         <path class="st852" d="M1364.04,841.44c.94-.04,1.72-.61,1.74-1.28.02-.67-.73-1.19-1.67-1.15-.83.03-1.54.48-1.7,1.06l-1.53.06c-.26,0-.25.4-.01.39l1.51-.06c.1.59.8,1.02,1.66.99h0Z"/>
         <path class="st3901" d="M1361.2,840.36c0,.26-.59.29-.59,0v-2h.59v2Z"/>
-        <image class="st819" width="4" height="5" transform="translate(1359 834.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAGCAYAAADkOT91AAAACXBIWXMAAAsSAAALEgHS3X78AAAAKklEQVQImWNcddzz//p9nxlMNbgYioJ3MTJdevCd4f8/RoYHz38xUAsAAOZxDmyfOpZtAAAAAElFTkSuQmCC"/>
+        <image class="st819" width="4" height="5" transform="translate(1359 834.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAGCAYAAADkOT91AAAAOElEQVR42mNUMjX6//7dLwZublaGJ5fuMjJ9+/GHgYGBgeHXz78MDAwMDIwMDHwMyICJAQ0QFgAAaLsNAXYZMXMAAAAASUVORK5CYII="/>
       </g>
       <g>
         <path class="st852" d="M1369.99,845.13c.94-.04,1.72-.61,1.74-1.28.02-.67-.73-1.19-1.67-1.15-.83.03-1.54.48-1.7,1.06l-1.53.06c-.26,0-.25.4-.01.39l1.51-.06c.1.59.8,1.02,1.66.99h0Z"/>
@@ -64068,7 +64068,7 @@
       <g>
         <path class="st852" d="M1381.93,851.99c.94-.04,1.72-.61,1.74-1.28.02-.67-.73-1.19-1.67-1.15-.83.03-1.54.48-1.7,1.06l-1.53.06c-.26,0-.25.4-.01.39l1.52-.06c.1.59.8,1.02,1.66.99h-.01Z"/>
         <path class="st3941" d="M1379.09,850.92c0,.26-.59.29-.59,0v-2h.59v2Z"/>
-        <image class="st819" width="5" height="4" transform="translate(1376 845.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAACXBIWXMAAAsSAAALEgHS3X78AAAALklEQVQImWNcddzz//p9nxlMNbgYioJ3MTIwMDAwXXrwneH/P0aGB89/MVAJAAD0DQ5s0JQMBAAAAABJRU5ErkJggg=="/>
+        <image class="st819" width="5" height="4" transform="translate(1376 845.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAOUlEQVR42mNUMjX6//7dLwZublaGJ5fuMjIwMDAwffvxh4GBgYHh18+/DDDAyMDAx4AOmBiwAKyCAHd2DP/19rPgAAAAAElFTkSuQmCC"/>
       </g>
       <g>
         <path class="st852" d="M1387.92,855.53c.94-.04,1.72-.61,1.74-1.28.02-.67-.73-1.19-1.67-1.15-.83.03-1.54.48-1.7,1.06l-1.53.06c-.26,0-.25.4-.01.39l1.51-.06c.1.59.8,1.02,1.66.99h0Z"/>
