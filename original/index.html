@@ -1914,6 +1914,8 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       b._r = v; b._t = ''; b.style.transform = '';
     });
   }
+  /* Mobile: nur 2D-Transform, nie als GPU-Ebene hochstufen – iOS behält sonst das grobe Raster der alten Zoomstufe */
+  const camCss = (c) => mobile() ? 'translate(' + c.tx + 'px,' + c.ty + 'px) scale(' + c.s + ')' : 'translate3d(' + c.tx + 'px,' + c.ty + 'px,0) scale(' + c.s + ')';
   const camEase = (() => { const x1 = .65, y1 = 0, x2 = .25, y2 = 1; return (t) => { let a = 0, b = 1, m = .5; for (let i = 0; i < 22; i++) { m = (a + b) / 2; const x = 3 * (1 - m) * (1 - m) * m * x1 + 3 * (1 - m) * m * m * x2 + m * m * m; if (x < t) a = m; else b = m; } return 3 * (1 - m) * (1 - m) * m * y1 + 3 * (1 - m) * m * m * y2 + m * m * m; }; })();
   function tweenCam(a, b) {
     const t0 = performance.now(), D = DUR;
@@ -1922,7 +1924,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       const k = Math.min(1, (now - t0) / D), e = camEase(k);
       const c = { s: a.s + (b.s - a.s) * e, tx: a.tx + (b.tx - a.tx) * e, ty: a.ty + (b.ty - a.ty) * e };
       world._vc = c;
-      world.style.transform = 'translate3d(' + c.tx + 'px,' + c.ty + 'px,0) scale(' + c.s + ')';
+      world.style.transform = camCss(c);
       if (k < 1) world._tw = requestAnimationFrame(step);
       else { world._tw = 0; world._vc = b; settleT = setTimeout(crisp, 200); }
     };
@@ -1938,11 +1940,11 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     const nm = animate === false, tr = mt ? 'none' : (animate === 'fast' && !reduced ? 'transform 140ms ease-out' : '');
     if (world._nm !== nm) { world._nm = nm; world.classList.toggle('nomove', nm); }
     if (world.style.transition !== tr) world.style.transition = tr;
-    if (world.style.willChange !== 'transform') world.style.willChange = 'transform';
+    if (!mobile() && world.style.willChange !== 'transform') world.style.willChange = 'transform';
     if (world._tw) { cancelAnimationFrame(world._tw); world._tw = 0; }
     if (mt) { tweenCam(world._vc, { s: L.cam.s, tx: L.cam.tx, ty: L.cam.ty }); return; }
     world._vc = { s: L.cam.s, tx: L.cam.tx, ty: L.cam.ty };
-    world.style.transform = 'translate3d(' + L.cam.tx + 'px,' + L.cam.ty + 'px,0) scale(' + L.cam.s + ')';
+    world.style.transform = camCss(L.cam);
     clearTimeout(settleT);
     settleT = setTimeout(crisp, animate === false ? 120 : (animate === 'fast' ? 260 : 1150));
   }
@@ -2423,7 +2425,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     if (!animPaused) { paint(false); return; }
     if (world._tw) { cancelAnimationFrame(world._tw); world._tw = 0; }
     world._vc = { s: L.cam.s, tx: L.cam.tx, ty: L.cam.ty };
-    world.style.transform = 'translate3d(' + L.cam.tx + 'px,' + L.cam.ty + 'px,0) scale(' + L.cam.s + ')';
+    world.style.transform = camCss(L.cam);
     clearTimeout(settleT); settleT = setTimeout(crisp, 120);
   }
   function dragFrame(now) {
