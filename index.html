@@ -2128,10 +2128,12 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     if (location.hash === h) { show(id); return; }
     location.hash = h;
   }
-  function fromHash() {
+  function fromHash(first) {
     if (!/^#karte(-|$)/.test(location.hash)) return;
     const id = location.hash.replace(/^#karte-?/, '');
     if (byId[id]) loadDetails();
+    /* Mobile Direktaufruf (z. B. Aktualisieren in einer Zoomstufe): erst in der Übersicht starten und dann hineinfahren – iOS zeichnet die grossen Bilder sonst nicht */
+    if (first === true && byId[id] && mobile()) { show(''); setTimeout(() => { if (location.hash === '#karte' || location.hash === '#karte-' + id) show(id); }, 900); return; }
     show(byId[id] ? id : '');
   }
   addEventListener('hashchange', fromHash);
@@ -2786,7 +2788,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       api.reset();
       mv.classList.add('live');
       if (!direct) api.playPops(); else api.loadDetails();
-      api.fromHash();
+      api.fromHash(direct);
       if (m) requestAnimationFrame(() => requestAnimationFrame(() => { m.remove(); if (vm) vm.remove(); }));
       setTimeout(() => body.classList.remove('map-entering'), 400);
     });
