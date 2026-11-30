@@ -1592,7 +1592,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   /* Nachtmodus: Umschalter oben rechts, Wahl wird gemerkt. Beim Wechsel werden die Nacht-SVGs geladen und hinter einem kurzen Vorhang getauscht. */
   (function () {
     const b = document.getElementById('night');
-    const dusk = document.createElement('div'); dusk.className = 'dusk'; world.appendChild(dusk);
+    const dusk = document.createElement('div'); dusk.className = 'dusk'; stage.appendChild(dusk);
     const label = (on) => { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Tagmodus' : 'Nachtmodus'); };
     label(NIGHT0);
     let busy = false;
