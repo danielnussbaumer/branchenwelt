@@ -1542,8 +1542,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       e._wa = g.animate([
         { transform: T(P0, 1), opacity: 1, offset: 0, easing: 'cubic-bezier(.5,0,.9,.65)' },
         { transform: T(P1, 1), opacity: 1, offset: .36, easing: 'cubic-bezier(.3,.04,.7,.5)' },
-        { transform: T(end, .28), opacity: 1, offset: .98 },
-        { transform: T(end, .28), opacity: 0, offset: 1 }
+        { transform: T(end, .12), opacity: 1, offset: 1 }
       ], { duration: 12000, fill: 'forwards' });
     }, 6500);
   })();
