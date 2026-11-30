@@ -2782,7 +2782,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       });
     } else showMap();
     const spin = setTimeout(() => { if (my === opening) loadEl.classList.add('on'); }, 1800);
-    Promise.all([anim, Promise.race([Promise.all([api.ready, dayReady]), new Promise((r) => setTimeout(r, 12000))])]).then(() => {
+    Promise.all([anim, Promise.race([Promise.all([api.ready, dayReady]), new Promise((r) => setTimeout(r, direct ? 2500 : 6000))])]).then(() => {
       clearTimeout(spin);
       if (my !== opening || !mv.classList.contains('show')) { if (m) m.remove(); if (vm) vm.remove(); return; }
       loadEl.classList.remove('on');
