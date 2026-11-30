@@ -33,6 +33,8 @@ button{font:inherit;color:inherit}
 /* ---------- Bühne ---------- */
 #stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:var(--sky),var(--paper)}
 #stage.dragging{cursor:grabbing}
+#stage .vig{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 78% 74% at 50% 50%,rgba(14,34,22,0) 42%,rgba(14,34,22,.34) 74%,rgba(14,34,22,.72) 100%);transition:background .6s ease}
+body.night #stage .vig{background:radial-gradient(ellipse 78% 74% at 50% 50%,rgba(3,8,22,0) 40%,rgba(3,8,22,.38) 74%,rgba(3,8,22,.78) 100%)}
 .world{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform var(--dur) var(--ease)}
 .world.nomove{transition:none}
 .world img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
@@ -1393,6 +1395,8 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   world.appendChild(base);
 
   /* Wolken: weiches Rauschen (feTurbulence) in einer Ellipse, reines SVG, per SMIL bewegt */
+  /* Abgedunkelter Verlauf gegen den Rand (wie in der Originalwelt) */
+  { const vg = document.createElement('div'); vg.className = 'vig'; vg.setAttribute('aria-hidden', 'true'); stage.appendChild(vg); }
   let sky = null;
   /* Wolken nur auf Desktop (Maus/Trackpad): schont Akku und Rechenleistung auf Mobilgeräten */
   if (false) (function () {
