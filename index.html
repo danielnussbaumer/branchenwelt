@@ -157,6 +157,10 @@ body[data-card="open"] .hint,body[data-card="peek"] .hint,body[data-view]:not([d
   .chips::-webkit-scrollbar{display:none}
   .chips>*{flex:none}
   .hint{bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+  /* Endlos-Animationen (Pulsring, Pistenlichter) halten iOS-Safari dazu an, die Welt als grobe GPU-Ebene zu rastern → alles verpixelt */
+  .hs.pulse::before{animation:none;display:none}
+  .hs.pill{transition:none}
+  .lb{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .hs.pulse::before{animation:none;display:none}
@@ -1807,7 +1811,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       reset() { clearTimeout(t); anims.forEach((a) => a.cancel()); anims = []; },
       go() {
         this.reset();
-        if (reduced || !gs[0].animate) return;
+        if (reduced || !gs[0].animate || mobile()) return;   /* Mobile: WAAPI-Animation macht die Welt auf iOS unscharf */
         t = setTimeout(() => {
           /* Strecke bis ausserhalb des sichtbaren Bildschirms messen (in Bildpunkten der Szene) */
           const vis = gs.find((g) => g.getBoundingClientRect().width > 0) || gs[0], r = vis.getBoundingClientRect();
