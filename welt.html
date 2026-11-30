@@ -1517,7 +1517,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   /* Fahrzeuge fahren pro Sichtkontakt genau einmal: einblenden, fahren und am Ziel stehen bleiben; erst nach Verlassen des Bildausschnitts fahren sie wieder neu los. [Zeit s, Position, Deckkraft] + Easing je Abschnitt */
   const LIN = '0 0 1 1', OUT = '.25 .4 .45 1', IN = '.6 0 .9 .6', EAS = '.35 .1 .65 .9';
   [
-    ['bus', [1736, 1022, 43, 38], .2, [[0, [-30.3, -23.2], 0], [.8, [-30.3, -23.2], 1], [5, [-23.3, -19.3], 1]], [LIN, OUT], [-23.3, -19.3]],
+    ['bus', [1736, 1022, 43, 38], .2, [[0, [-256.8, -151.2], 0], [.8, [-256.8, -151.2], 1], [27.2, [-49.5, -34.8], 1], [33.7, [-23.3, -19.3], 1]], [LIN, LIN, OUT], [-23.3, -19.3]],
     ['van', [1573, 1136, 22, 16], .6, [[0, [-110, 64], 0], [.8, [-110, 64], 1], [17, [60, -35], 1]], [LIN, EAS], [60, -35]],
     ['taxi', [1201, 772, 10, 8], 1, [[0, [44, -22], 0], [.8, [44, -22], 1], [12.5, [-62, 31], 1]], [LIN, EAS], [-62, 31]]
   ].forEach(([k, b, t0, kf0, sp, rest0]) => {
@@ -1538,7 +1538,10 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       '<animateTransform attributeName="transform" type="translate" ' + rep + ' values="' + kf.map((q) => q[1][0] + ' ' + q[1][1]).join(';') + '"/>' +
       '<animate attributeName="opacity" ' + rep.replace(/keySplines="[^"]*"/, 'keySplines="' + sp.slice(0, kf.length - 1).map(() => LIN).join(';') + '"') + ' values="' + kf.map((q) => q[2]).join(';') + '"/>';
     const rp = reduced ? rest : kf[0][1];
-    e.innerHTML = VEH.defs + '<g' + (reduced ? '' : ' opacity="0"') + ' transform="translate(' + rp[0] + ' ' + rp[1] + ')">' + VEH[k] + an + '</g>';
+    /* Der Bus fährt hinter dem Hochhaus an der Strasse durch: Silhouette des Gebäudes wird ausgespart */
+    const CLIP = { bus: 'M1000 700H2000V1300H1000Z M1660 1005L1682 991.4L1704 1004.4L1704 1044L1682 1056.4L1660 1045Z' }[k];
+    const body = '<g' + (reduced ? '' : ' opacity="0"') + ' transform="translate(' + rp[0] + ' ' + rp[1] + ')">' + VEH[k] + an + '</g>';
+    e.innerHTML = VEH.defs + (CLIP ? '<clipPath id="clip_' + k + '" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="' + CLIP + '"/></clipPath><g clip-path="url(#clip_' + k + ')">' + body + '</g>' : body);
     world.appendChild(e);
   });
 
