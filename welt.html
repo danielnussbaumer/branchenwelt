@@ -33,8 +33,10 @@ button{font:inherit;color:inherit}
 /* ---------- Bühne ---------- */
 #stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:var(--sky),var(--paper)}
 #stage.dragging{cursor:grabbing}
-#stage .vig{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 78% 74% at 50% 50%,rgba(14,34,22,0) 42%,rgba(14,34,22,.34) 74%,rgba(14,34,22,.72) 100%);transition:background .6s ease}
-body.night #stage .vig{background:radial-gradient(ellipse 78% 74% at 50% 50%,rgba(3,8,22,0) 40%,rgba(3,8,22,.38) 74%,rgba(3,8,22,.78) 100%)}
+#stage .vig,.vig-m{position:absolute;inset:0;pointer-events:none;z-index:1;transform:translateZ(0);background:radial-gradient(ellipse 78% 74% at 50% 50%,rgba(14,34,22,0) 42%,rgba(14,34,22,.34) 74%,rgba(14,34,22,.72) 100%);}
+.vig-m{position:fixed;z-index:1002;animation:vigin 1250ms cubic-bezier(.65,0,.2,1) both}
+@keyframes vigin{from{opacity:0}}
+body.night #stage .vig,body.night .vig-m{background:radial-gradient(ellipse 78% 74% at 50% 50%,rgba(3,8,22,0) 40%,rgba(3,8,22,.38) 74%,rgba(3,8,22,.78) 100%)}
 .world{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform var(--dur) var(--ease)}
 .world.nomove{transition:none}
 .world img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
@@ -2684,7 +2686,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     mv.classList.remove('live');
     const heroOk = himg.classList.contains('on') && himg.naturalWidth > 0 && scrollY < hero.offsetHeight;
     const morph = !reduced && !direct && heroOk && !!Element.prototype.animate;
-    let anim = Promise.resolve(), m = null, shown = false;
+    let anim = Promise.resolve(), m = null, vm = null, shown = false;
     const showMap = () => { if (shown) return; shown = true; requestAnimationFrame(() => mv.classList.add('show')); };
     if (morph) {
       /* Hero wird zur Karte: Kachel samt Umland gleitet an die Position der Karten-Übersicht, dann übernimmt die echte Karte nahtlos */
@@ -2699,6 +2701,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
         ln.style.cssText = 'position:absolute;left:0;top:0;width:100%;max-width:none';
         m.appendChild(um); m.appendChild(ln);
         document.body.appendChild(m);
+        vm = document.createElement('div'); vm.className = 'vig-m'; vm.setAttribute('aria-hidden', 'true'); document.body.appendChild(vm);   /* Randverlauf blendet gleichzeitig mit der Kamerafahrt ein */
         const sc = R0.width / R1.w;
         const a = m.animate([{ transform: 'translate3d(' + R0.left + 'px,' + R0.top + 'px,0) scale(' + sc + ')' }, { transform: 'translate3d(' + R1.x + 'px,' + R1.y + 'px,0) scale(1)' }],
           { duration: 1250, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'forwards' });
@@ -2710,13 +2713,13 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     const spin = setTimeout(() => { if (my === opening) loadEl.classList.add('on'); }, 1800);
     Promise.all([anim, Promise.race([Promise.all([api.ready, dayReady]), new Promise((r) => setTimeout(r, 12000))])]).then(() => {
       clearTimeout(spin);
-      if (my !== opening || !mv.classList.contains('show')) { if (m) m.remove(); return; }
+      if (my !== opening || !mv.classList.contains('show')) { if (m) m.remove(); if (vm) vm.remove(); return; }
       loadEl.classList.remove('on');
       api.reset();
       mv.classList.add('live');
       if (!direct) api.playPops(); else api.loadDetails();
       api.fromHash();
-      if (m) requestAnimationFrame(() => requestAnimationFrame(() => m.remove()));
+      if (m) requestAnimationFrame(() => requestAnimationFrame(() => { m.remove(); if (vm) vm.remove(); }));
       setTimeout(() => body.classList.remove('map-entering'), 400);
     });
   }
