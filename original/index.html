@@ -1722,7 +1722,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   function makePin(scene, w, h) {
     const pin = document.createElement('span');
     pin.className = 'pin'; pin.dataset.scene = scene; pin.dataset.w = w;
-    pin.style.width = w + 'px'; pin.style.height = h + 'px';
+    pin.style.width = w + 'px'; pin.style.height = h + 'px'; pin.style.zoom = 3;   /* 3x überabgetastet: Safari rastert Pills sonst zu grob */
     return pin;
   }
   function pillInner(el, p) {
@@ -1743,7 +1743,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     if (!L.w0) return;
     document.querySelectorAll('.pin').forEach((e) => {
       const sc = e.dataset.scene, k = sc === 'overview' ? 1 : byId[sc].place.k;
-      e.style.transform = 'scale(' + (L.w0 / SW * k * ((e.parentNode && e.parentNode._r) || 1)) + ')';
+      e.style.transform = 'scale(' + (L.w0 / SW * k * ((e.parentNode && e.parentNode._r) || 1) / 3) + ')';
     });
   }
   function el_fallback(b, n, w, h) {
@@ -1910,7 +1910,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       b.style.width = (g.w * v) + '%'; b.style.height = (g.h * v) + '%';
       b.style.left = (g.l - g.w * (v - 1) / 2) + '%'; b.style.top = (g.t - g.h * (v - 1) / 2) + '%';
       const pn = b.querySelector('.pin');
-      if (pn) { const sc = b.dataset.scene, kk = sc === 'overview' ? 1 : byId[sc].place.k; pn.style.transform = 'scale(' + (L.w0 / SW * kk * v) + ')'; }
+      if (pn) { const sc = b.dataset.scene, kk = sc === 'overview' ? 1 : byId[sc].place.k; pn.style.transform = 'scale(' + (L.w0 / SW * kk * v / 3) + ')'; }
       b._r = v; b._t = ''; b.style.transform = '';
     });
   }
