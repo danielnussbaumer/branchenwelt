@@ -2699,16 +2699,6 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
         w.appendChild(e);
       });
       hbox.appendChild(w);
-      /* Rotoren pausieren, solange gescrollt wird (Parallax + SMIL zugleich ruckelt) */
-      if (!still) {
-        let sT = 0, paused = false;
-        const svgs = [...w.querySelectorAll('svg')];
-        addEventListener('scroll', () => {
-          if (!paused) { paused = true; svgs.forEach((v) => { try { v.pauseAnimations(); } catch (e) {} }); }
-          clearTimeout(sT);
-          sT = setTimeout(() => { paused = false; svgs.forEach((v) => { try { v.unpauseAnimations(); } catch (e) {} }); }, 220);
-        }, { passive: true });
-      }
     }
     const done = () => { himg.classList.add('on'); hum.classList.add('on'); const hw = $('#herowind'); if (hw) hw.classList.add('on'); };
     Promise.all([himg, hum].map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()))).then(done);
