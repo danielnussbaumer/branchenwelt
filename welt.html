@@ -1517,11 +1517,11 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   /* Fahrzeuge fahren pro Sichtkontakt genau einmal: einblenden, fahren und am Ziel stehen bleiben; erst nach Verlassen des Bildausschnitts fahren sie wieder neu los. [Zeit s, Position, Deckkraft] + Easing je Abschnitt */
   const LIN = '0 0 1 1', OUT = '.25 .4 .45 1', IN = '.6 0 .9 .6', EAS = '.35 .1 .65 .9';
   [
-    ['bus', [1736, 1022, 43, 38], .2, [[0, [-28, -17], 0], [.8, [-28, -17], 1], [11, [0, 0], 1]], [LIN, OUT], [0, 0]],
+    ['bus', [1736, 1022, 43, 38], .2, [[0, [-30.3, -23.2], 0], [.8, [-30.3, -23.2], 1], [5, [-23.3, -19.3], 1]], [LIN, OUT], [-23.3, -19.3]],
     ['van', [1573, 1136, 22, 16], .6, [[0, [-110, 64], 0], [.8, [-110, 64], 1], [17, [60, -35], 1]], [LIN, EAS], [60, -35]],
     ['taxi', [1201, 772, 10, 8], 1, [[0, [44, -22], 0], [.8, [44, -22], 1], [12.5, [-62, 31], 1]], [LIN, EAS], [-62, 31]]
   ].forEach(([k, b, t0, kf0, sp, rest0]) => {
-    const OFS = { bus: [-4, 7] }[k] || [0, 0];   /* Feinabstimmung auf die Strassenmitte */
+    const OFS = {}[k] || [0, 0];   /* Feinabstimmung auf die Strassenmitte */
     const kf = kf0.map((q) => [q[0], [q[1][0] + OFS[0], q[1][1] + OFS[1]], q[2]]), rest = [rest0[0] + OFS[0], rest0[1] + OFS[1]];
     const all = kf.map((q) => q[1]);
     const pad = 12, x0 = Math.min(...all.map((q) => b[0] + q[0])) - pad, y0 = Math.min(...all.map((q) => b[1] + q[1])) - pad;
