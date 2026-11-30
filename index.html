@@ -1906,11 +1906,12 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   function paint(animate = true) {
     pauseAnims(true);
     readable();
-    world.classList.add('zooming');
-    if (sky) sky.classList.add('moving');
-    world.classList.toggle('nomove', animate === false);
-    world.style.transition = animate === 'fast' && !reduced ? 'transform 140ms ease-out' : '';
-    world.style.willChange = 'transform';
+    if (!world._zm) { world._zm = true; world.classList.add('zooming'); }
+    if (sky && !sky._mv) { sky._mv = true; sky.classList.add('moving'); }
+    const nm = animate === false, tr = animate === 'fast' && !reduced ? 'transform 140ms ease-out' : '';
+    if (world._nm !== nm) { world._nm = nm; world.classList.toggle('nomove', nm); }
+    if (world.style.transition !== tr) world.style.transition = tr;
+    if (world.style.willChange !== 'transform') world.style.willChange = 'transform';
     world.style.transform = 'translate3d(' + L.cam.tx + 'px,' + L.cam.ty + 'px,0) scale(' + L.cam.s + ')';
     clearTimeout(settleT);
     settleT = setTimeout(crisp, animate === false ? 120 : (animate === 'fast' ? 260 : 1150));
@@ -1920,8 +1921,8 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   function crisp() {
     if (typeof drag !== 'undefined' && drag && drag.moved) { settleT = setTimeout(crisp, 200); return; }   /* nicht mitten im Ziehen neu rastern (verursacht Ruckler) */
     pauseAnims(false);
-    world.classList.remove('zooming');
-    if (sky) sky.classList.remove('moving');
+    world.classList.remove('zooming'); world._zm = false;
+    if (sky) { sky.classList.remove('moving'); sky._mv = false; }
     const t = world.style.transition;
     world.style.transition = 'none';
     world.style.willChange = 'auto';
@@ -1958,17 +1959,19 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     /* Bereiche überlagern sich nie: neben dem stärksten bleibt höchstens, was ihm an Deckkraft übrig lässt (verhindert halbtransparente Mischungen) */
     for (const e of all) {
       if (e.id !== bestId) e.o = Math.min(e.o, Math.max(0, 1 - best * 3));   /* Nachbarn verschwinden früh: kein Durchscheinen eines anderen Bereichs */
-      e.c.el.style.opacity = Math.max(0, (e.o - .3) / .7).toFixed(3);   /* erst ab deutlicher Überdeckung sichtbar: nur leicht gestreifte Bereiche scheinen nicht durch */
-      e.c.el.classList.toggle('open', e.o > .6);
-      e.c.el.classList.toggle('calibrating', calib.on && calib.id === e.id);
+      /* nur schreiben, was sich wirklich ändert: spart Style-Neuberechnung pro Bild */
+      const ov = Math.max(0, (e.o - .3) / .7).toFixed(2), op = e.o > .6, cb = calib.on && calib.id === e.id, el = e.c.el;
+      if (el._ov !== ov) { el._ov = ov; el.style.opacity = ov; }   /* erst ab deutlicher Überdeckung sichtbar: nur leicht gestreifte Bereiche scheinen nicht durch */
+      if (el._op !== op) { el._op = op; el.classList.toggle('open', op); }
+      if (el._cb !== cb) { el._cb = cb; el.classList.toggle('calibrating', cb); }
     }
-    world.classList.toggle('indetail', best > .6);
-    world.classList.toggle('fading', best > .3);
-    world.style.setProperty('--dv', best.toFixed(3));
+    const wi = best > .6, wf = best > .3;
+    if (world._wi !== wi) { world._wi = wi; world.classList.toggle('indetail', wi); }
+    if (world._wf !== wf) { world._wf = wf; world.classList.toggle('fading', wf); }
     lastBest = all;
     if (sky) { /* Wolken liegen nur in der Übersicht über der Karte und blenden beim Hineinzoomen aus */
       const hs = homeCam().s || 1;
-      sky.style.opacity = Math.max(0, Math.min(.99, 1 - (cam.s / hs - 1) * 1.6)).toFixed(3);
+      const so = Math.max(0, Math.min(.99, 1 - (cam.s / hs - 1) * 1.6)).toFixed(2); if (sky._so !== so) { sky._so = so; sky.style.opacity = so; }
     }
     active = best > .6 ? bestId : '';
     if (active !== lastActive) { lastActive = active; if (flyer) { if (active === 'sicherheit') flyer.go(); else flyer.reset(); } }
