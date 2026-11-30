@@ -1561,7 +1561,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       e.setAttribute('viewBox', bx.join(' ')); e.setAttribute('aria-hidden', 'true'); e.setAttribute('class', 'mv lb');
       e.style.left = (bx[0] / 2880 * 100) + '%'; e.style.top = (bx[1] / 1800 * 100) + '%';
       e.style.width = (bx[2] / 2880 * 100) + '%'; e.style.height = (bx[3] / 1800 * 100) + '%';
-      e.style.animationDuration = (2.8 + k * .45).toFixed(2) + 's'; e.style.animationDelay = '-' + (k * 1.1).toFixed(2) + 's';
+      e.style.animation = 'lblink ' + (2.8 + k * .45).toFixed(2) + 's ease-in-out -' + (k * 1.1).toFixed(2) + 's infinite';   /* inline: die Intro-Regeln für .mv dürfen es nicht überschreiben */
       e.innerHTML = defs(k) + g.map(([f, c]) => c.replace('#' + f + '#', f + k)).join('');
       world.appendChild(e);
     });
