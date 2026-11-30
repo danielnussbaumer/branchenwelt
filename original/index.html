@@ -1380,10 +1380,13 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   const SW = SCENE.w, SH = SCENE.h;
 
   /* ---------- Karte aufbauen: Landschaft + deckungsgleiche Details ---------- */
+  /* iOS: img.decode() und decoding=async rastern SVG-Bilder einmalig in Layoutgrösse (Bitmap) → beim Zoomen verpixelt. Auf Mobile daher nur auf 'geladen' warten und synchron zeichnen. */
+  const MOBDEC = matchMedia('(max-width:700px)').matches;
+  const imgDone = (im) => (MOBDEC || !im.decode) ? new Promise((res) => { if (im.complete && im.naturalWidth) res(); else { im.addEventListener('load', res, { once: true }); im.addEventListener('error', res, { once: true }); } }) : im.decode().catch(() => {});
   const world = document.createElement('div');
   world.className = 'world';
   const base = document.createElement('img');
-  base.src = IMG_DIR + nsrc(SCENE.src); base.alt = 'Isometrische Landschaft mit allen Industriebereichen'; base.decoding = 'async';
+  base.src = IMG_DIR + nsrc(SCENE.src); base.alt = 'Isometrische Landschaft mit allen Industriebereichen'; base.decoding = MOBDEC ? 'sync' : 'async';
   const ready = new Promise((res) => { if (base.decode) base.decode().then(res, res); else base.onload = res; });
   world.appendChild(base);
 
@@ -1681,7 +1684,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
         try { localStorage.setItem('bw-night', on ? '1' : '0'); } catch (e) {}
         /* Vorhang erst öffnen, wenn die neuen Bilder dekodiert und gezeichnet sind: kein Ruckeln beim Aufblenden */
         const imgs = [...world.querySelectorAll('img')];
-        Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : 0))).then(() => {
+        Promise.all(imgs.map((im) => imgDone(im))).then(() => {
           requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { const bd = document.body.classList; dusk.classList.remove('on'); setTimeout(() => { bd.add('sw-in'); bd.remove('switching'); busy = false; setTimeout(() => bd.remove('sw-in'), 1000); }, 500); }, 120)));
         });
       });
@@ -1822,7 +1825,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     d.className = 'detail';
     d.dataset.id = c.id;
     const im = document.createElement('img');
-    im.dataset.src = c.src; im.alt = c.name; im.decoding = 'async';
+    im.dataset.src = c.src; im.alt = c.name; im.decoding = MOBDEC ? 'sync' : 'async';
     d.appendChild(im);
     const tt = makeTitle(c); if (tt) d.appendChild(tt);
     for (const n of NODES[c.id]) d.appendChild(makeHotspot(n, c.w, c.h, c.id));
@@ -2623,7 +2626,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       document.body.classList.remove('night');
       world.querySelectorAll('img').forEach((im) => { const u = im.getAttribute('src') || ''; if (/_n\.svg$/.test(u)) im.src = u.replace(/_n\.svg$/, '.svg'); });
       const nb = document.getElementById('night'); nb.setAttribute('aria-pressed', 'false'); nb.setAttribute('aria-label', 'Nachtmodus');
-      return base.decode ? base.decode().catch(() => {}) : Promise.resolve();
+      return imgDone(base);
     },
     reset() { want = ''; cur = ''; focused = null; try { closeCard(false); } catch (_) {} VW = innerWidth; VH = innerHeight; fit(); camHome(false); updateDetails(); chrome(); }
   };

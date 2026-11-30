@@ -1385,17 +1385,20 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   const SW = SCENE.w, SH = SCENE.h;
 
   /* ---------- Karte aufbauen: Landschaft + deckungsgleiche Details ---------- */
+  /* iOS: img.decode() und decoding=async rastern SVG-Bilder einmalig in Layoutgrösse (Bitmap) → beim Zoomen verpixelt. Auf Mobile daher nur auf 'geladen' warten und synchron zeichnen. */
+  const MOBDEC = matchMedia('(max-width:700px)').matches;
+  const imgDone = (im) => (MOBDEC || !im.decode) ? new Promise((res) => { if (im.complete && im.naturalWidth) res(); else { im.addEventListener('load', res, { once: true }); im.addEventListener('error', res, { once: true }); } }) : im.decode().catch(() => {});
   const world = document.createElement('div');
   world.className = 'world';
   const base = document.createElement('img');
-  base.src = IMG_DIR + nsrc(SCENE.src); base.alt = 'Isometrische Landschaft mit allen Industriebereichen'; base.decoding = 'async';
-  const baseReady = new Promise((res) => { if (base.decode) base.decode().then(res, res); else base.onload = res; });
+  base.src = IMG_DIR + nsrc(SCENE.src); base.alt = 'Isometrische Landschaft mit allen Industriebereichen'; base.decoding = MOBDEC ? 'sync' : 'async';
+  const baseReady = imgDone(base);
   /* Erweiterte Welt: Umland (Felder, Wälder, Berge, Meer) hinter der Kachel, 3x so gross wie die Szene */
   const umland = document.createElement('img');
-  umland.src = IMG_DIR + nsrc(UM); umland.alt = ''; umland.decoding = 'async'; umland.setAttribute('aria-hidden', 'true');
+  umland.src = IMG_DIR + nsrc(UM); umland.alt = ''; umland.decoding = MOBDEC ? 'sync' : 'async'; umland.setAttribute('aria-hidden', 'true');
   umland.style.cssText = 'position:absolute;left:-100%;top:-100%;width:300%;height:300%;max-width:none;z-index:-1';
   umland.style.opacity = '0'; umland.style.transition = 'opacity .5s ease';
-  const umlandReady = new Promise((res) => { const ok = () => { umland.style.opacity = '1'; res(); }; if (umland.decode) umland.decode().then(ok, ok); else umland.onload = ok; });
+  const umlandReady = imgDone(umland).then(() => { umland.style.opacity = '1'; });
   const ready = Promise.all([baseReady, umlandReady]);
   world.appendChild(umland);
   world.appendChild(base);
@@ -1696,7 +1699,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
         try { localStorage.setItem('bw-night', on ? '1' : '0'); } catch (e) {}
         /* Vorhang erst öffnen, wenn die neuen Bilder dekodiert und gezeichnet sind: kein Ruckeln beim Aufblenden */
         const imgs = [...world.querySelectorAll('img')];
-        Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : 0))).then(() => {
+        Promise.all(imgs.map((im) => imgDone(im))).then(() => {
           requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { const bd = document.body.classList; dusk.classList.remove('on'); setTimeout(() => { bd.add('sw-in'); bd.remove('switching'); busy = false; setTimeout(() => bd.remove('sw-in'), 1000); }, 500); }, 120)));
         });
       });
@@ -1837,7 +1840,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     d.className = 'detail';
     d.dataset.id = c.id;
     const im = document.createElement('img');
-    im.dataset.src = c.src; im.alt = c.name; im.decoding = 'async';
+    im.dataset.src = c.src; im.alt = c.name; im.decoding = MOBDEC ? 'sync' : 'async';
     d.appendChild(im);
     const tt = makeTitle(c); if (tt) d.appendChild(tt);
     for (const n of NODES[c.id]) d.appendChild(makeHotspot(n, c.w, c.h, c.id));
@@ -2639,7 +2642,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       document.body.classList.remove('night');
       world.querySelectorAll('img').forEach((im) => { const u = im.getAttribute('src') || ''; if (/_n\.svg$/.test(u)) im.src = u.replace(/_n\.svg$/, '.svg'); });
       const nb = document.getElementById('night'); nb.setAttribute('aria-pressed', 'false'); nb.setAttribute('aria-label', 'Nachtmodus');
-      return base.decode ? base.decode().catch(() => {}) : Promise.resolve();
+      return imgDone(base);
     },
     reset() { want = ''; cur = ''; focused = null; try { closeCard(false); } catch (_) {} VW = innerWidth; VH = innerHeight; fit(); camHome(false); updateDetails(); chrome(); }
   };
@@ -2739,7 +2742,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
 
   let umP = null;
   function umPre() { // Umland vorab laden und dekodieren (max. 1,5 s warten), damit die Kamerafahrt nicht auf dunklem Grund startet
-    if (!umP) { const i = new Image(); i.src = 'img/' + UM; umP = Promise.race([(i.decode ? i.decode() : Promise.resolve()).catch(() => {}), new Promise((r) => setTimeout(r, 1500))]); }
+    if (!umP) { const i = new Image(); i.src = 'img/' + UM; umP = Promise.race([new Promise((r) => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }), new Promise((r) => setTimeout(r, 1500))]); }
     return umP;
   }
   function openMap() {
