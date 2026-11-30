@@ -1945,7 +1945,15 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     };
     world._tw = requestAnimationFrame(step);
   }
+  /* Mobile: Das riesige Umland-Bild nur zeichnen, wenn der Ausschnitt über die Kachel hinausreicht (spart Grafikspeicher; iOS rastert sonst alles grob) */
+  function cullUmland() {
+    if (!mobile() || !L.w0) { if (umland.style.visibility) umland.style.visibility = ''; return; }
+    const c = L.cam, k = SW / (L.w0 * c.s), x0 = -c.tx * k, y0 = -c.ty * k, x1 = x0 + VW * k, y1 = y0 + VH * k;
+    const v = (x0 > 0 && y0 > 0 && x1 < SW && y1 < SH) ? 'hidden' : '';
+    if (umland.style.visibility !== v) umland.style.visibility = v;
+  }
   function paint(animate = true) {
+    cullUmland();
     sharpOff();
     pauseAnims(true);
     readable();
@@ -2439,7 +2447,6 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   function paintPan() {
     if (!animPaused) { paint(false); return; }
     if (world._tw) { cancelAnimationFrame(world._tw); world._tw = 0; }
-    if (mt) { tweenCam(world._vc, { s: L.cam.s, tx: L.cam.tx, ty: L.cam.ty }); return; }
     world._vc = { s: L.cam.s, tx: L.cam.tx, ty: L.cam.ty };
     world.style.transform = 'translate3d(' + L.cam.tx + 'px,' + L.cam.ty + 'px,0) scale(' + L.cam.s + ')';
     clearTimeout(settleT); settleT = setTimeout(crisp, 120);

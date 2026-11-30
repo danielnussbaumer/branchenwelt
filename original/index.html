@@ -2422,7 +2422,6 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   function paintPan() {
     if (!animPaused) { paint(false); return; }
     if (world._tw) { cancelAnimationFrame(world._tw); world._tw = 0; }
-    if (mt) { tweenCam(world._vc, { s: L.cam.s, tx: L.cam.tx, ty: L.cam.ty }); return; }
     world._vc = { s: L.cam.s, tx: L.cam.tx, ty: L.cam.ty };
     world.style.transform = 'translate3d(' + L.cam.tx + 'px,' + L.cam.ty + 'px,0) scale(' + L.cam.s + ')';
     clearTimeout(settleT); settleT = setTimeout(crisp, 120);
