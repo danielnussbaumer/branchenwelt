@@ -34125,12 +34125,6 @@
       <stop offset="0" stop-color="#5272b4"/>
       <stop offset="1" stop-color="#1d3358"/>
     </linearGradient>
-    <image id="image7" width="5" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAGCAYAAAAL+1RLAAAATklEQVR42m3IsQmAMBBA0X/nicRCyAyOYOH+Xep0Idi5QpSgoI2V5JVP5nV5ylkxetxo5JBEy3FxVwDIIQmADp3hvWOPm/ARmPhTGpr5AtrrEUxNQX11AAAAAElFTkSuQmCC"/>
-    <image id="image8" width="5" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAGCAYAAAAL+1RLAAAATklEQVR42m3IsQmAMBBA0X/nicRCyAyOYOH+Xep0Idi5QpSgoI2V5JVP5nV5ylkxetxo5JBEy3FxVwDIIQmADp3hvWOPm/ARmPhTGpr5AtrrEUxNQX11AAAAAElFTkSuQmCC"/>
-    <image id="image9" width="5" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAGCAYAAAAL+1RLAAAAOUlEQVR42mNUMjX6//7dLwZublaGJ5fuMjIwMDAwffvxh4GBgYHh18+/DDDAyMDAx4AOmBiwAOIFAYiaDQHi9HF7AAAAAElFTkSuQmCC"/>
-    <image id="image10" width="5" height="6" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAT0lEQVR42o3IsQmAMBBA0X/nicRCyAyOYOH+XWq7EOxcIUpQ0MZKLPLKJ+M83fkoGC2uN1KIonk/uQoApBAFQLvG8N6xLavwEhj4Un7U5wNGbxFOX88pVAAAAABJRU5ErkJggg=="/>
-    <image id="image13" width="6" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgzO9IAAAAT0lEQVR42nXJMQqDMABA0ZeYInEQPEOP4ND7b85upbh5BZVgwW6Z6h/fD8/XeG1HkTzkLvlM7wBx20/fAipCbJtkGLJ1XipCoPev6Kbb8QNFTRFMV2bJUAAAAABJRU5ErkJggg=="/>
-    <image id="image14" width="5" height="5" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAGCAYAAAAL+1RLAAAAS0lEQVR42m3IoQ2AMBRF0fs+JQFDV2ADwv471CJ/qpiAIigBgyI98mhel+c4K0HGMBqeXFZK5b4AwJMLwPrQEWNg37L4CCb+jIZmvuHcEWISffpYAAAAAElFTkSuQmCC"/>
   </defs>
   <g class="st819">
     <g id="Wasserwege">
@@ -61934,17 +61928,17 @@
       <g>
         <path class="st852" d="M1308.33,814.27c1-.04,1.83-.65,1.85-1.36.02-.71-.77-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.11.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3860" d="M1305.31,813.12c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image1" class="st819" transform="translate(1302 806.274)" xlink:href="#image13"/>
+        <g transform="translate(1302 806.274)"><ellipse cx="3.00" cy="2.80" rx="3.36" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.64" cy="2.20" rx="2.40" ry="1.80" fill="#3f7a46"/><ellipse cx="2.16" cy="1.60" rx="1.20" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1257.15,792.94c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.11.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3887" d="M1254.13,791.79c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image4" class="st819" transform="translate(1251 785.274)" xlink:href="#image8"/>
+        <g transform="translate(1251 785.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1295.01,820.81c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3888" d="M1291.99,819.66c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image3" class="st819" transform="translate(1289 813.274)" xlink:href="#image7"/>
+        <g transform="translate(1289 813.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <polygon class="st859" points="1382.4 696.89 1381.23 696 1380.36 695.32 1379.79 695.27 1378.91 695.9 1377.82 696.89 1380.13 698.13 1380.13 698.11 1382.4 696.89"/>
@@ -61982,17 +61976,17 @@
       <g>
         <path class="st864" d="M1092.25,988.02c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3873" d="M1089.23,986.87c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image2" class="st819" transform="translate(1086 980.274)" xlink:href="#image14"/>
+        <g transform="translate(1086 980.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st864" d="M1369.4,699.88c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3874" d="M1366.38,698.74c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image21" data-name="image2" class="st819" transform="translate(1364 692.274)" xlink:href="#image14"/>
+        <g transform="translate(1364 692.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st864" d="M1377.97,709.82c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.51-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.11.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3871" d="M1374.95,708.67c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image22" data-name="image2" class="st819" transform="translate(1372 702.274)" xlink:href="#image14"/>
+        <g transform="translate(1372 702.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <polygon class="st859" points="1085.67 884.59 1084.5 883.71 1083.63 883.03 1083.06 882.98 1082.18 883.61 1081.09 884.6 1083.4 885.83 1083.4 885.82 1085.67 884.59"/>
@@ -62030,17 +62024,17 @@
       <g>
         <path class="st864" d="M1071.18,871.45c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3882" d="M1068.16,870.3c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image23" data-name="image2" class="st819" transform="translate(1065 864.274)" xlink:href="#image14"/>
+        <g transform="translate(1065 864.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st864" d="M1072.67,887.59c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3864" d="M1069.65,886.44c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image24" data-name="image2" class="st819" transform="translate(1067 880.274)" xlink:href="#image14"/>
+        <g transform="translate(1067 880.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st864" d="M1013.7,857.03c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.51-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.11.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3866" d="M1010.68,855.88c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image25" data-name="image2" class="st819" transform="translate(1008 849.274)" xlink:href="#image14"/>
+        <g transform="translate(1008 849.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <polygon class="st859" points="1437.27 724.14 1436.1 723.26 1435.23 722.58 1434.66 722.52 1433.78 723.15 1432.69 724.14 1435 725.38 1435 725.36 1437.27 724.14"/>
@@ -62078,32 +62072,32 @@
       <g>
         <path class="st864" d="M1392.87,715.2c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3884" d="M1389.85,714.05c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image26" data-name="image2" class="st819" transform="translate(1387 707.274)" xlink:href="#image14"/>
+        <g transform="translate(1387 707.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st864" d="M1424.27,727.14c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3877" d="M1421.25,725.99c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image27" data-name="image2" class="st819" transform="translate(1418 719.274)" xlink:href="#image14"/>
+        <g transform="translate(1418 719.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st864" d="M1432.83,737.07c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.51-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.11.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3875" d="M1429.82,735.93c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image28" data-name="image2" class="st819" transform="translate(1427 729.274)" xlink:href="#image14"/>
+        <g transform="translate(1427 729.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st889" d="M1091.47,982.62c.69-.03,1.26-.45,1.27-.94s-.53-.87-1.23-.85c-.61.02-1.13.36-1.25.77l-1.12.04c-.19,0-.18.29,0,.29l1.11-.04c.07.43.59.75,1.22.72h0Z"/>
         <path class="st3886" d="M1089.39,981.83c0,.19-.43.21-.43,0v-1.47h.43v1.47Z"/>
-        <image class="st819" width="4" height="4" transform="translate(1087 977.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAFCAYAAABirU3bAAAAJklEQVR42mMUUtb5z87OxPD82gNGBgYGBkYGBj4GZMDEgAYICwAAPqMEJU6oY3QAAAAASUVORK5CYII="/>
+        <g transform="translate(1087 977.274)"><ellipse cx="2.00" cy="2.24" rx="2.24" ry="2.00" fill="#2f5f3a"/><ellipse cx="1.76" cy="1.76" rx="1.60" ry="1.44" fill="#3f7a46"/><ellipse cx="1.44" cy="1.28" rx="0.80" ry="0.68" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st1038" d="M1218.24,941.44c.69-.03,1.26-.45,1.28-.94.01-.49-.54-.87-1.23-.85-.61.02-1.13.36-1.25.77l-1.12.04c-.19,0-.18.29,0,.29l1.11-.04c.07.43.58.75,1.22.72h-.01Z"/>
         <path class="st3876" d="M1216.16,940.65c0,.19-.43.21-.43,0v-1.47h.43v1.47Z"/>
-        <image class="st819" width="4" height="4" transform="translate(1214 936.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAFCAYAAABirU3bAAAAJklEQVR42mMUVjL5z87OxPDs+g1GBgYGBkYGBj4GZMDEgAYICwAAPuMEJc55k1AAAAAASUVORK5CYII="/>
+        <g transform="translate(1214 936.274)"><ellipse cx="2.00" cy="2.24" rx="2.24" ry="2.00" fill="#2f5f3a"/><ellipse cx="1.76" cy="1.76" rx="1.60" ry="1.44" fill="#3f7a46"/><ellipse cx="1.44" cy="1.28" rx="0.80" ry="0.68" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1027.51,869.37c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3879" d="M1024.49,868.23c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image" class="st819" transform="translate(1022 861.274)" xlink:href="#image10"/>
+        <g transform="translate(1022 861.274)"><ellipse cx="2.50" cy="3.36" rx="2.80" ry="3.00" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.64" rx="2.00" ry="2.16" fill="#3f7a46"/><ellipse cx="1.80" cy="1.92" rx="1.00" ry="1.02" fill="#56935a"/></g>
       </g>
       <g>
         <polygon class="st1029" points="1098.87 876.42 1097.71 875.54 1096.83 874.85 1096.27 874.8 1095.38 875.43 1094.29 876.42 1096.6 877.66 1096.6 877.64 1098.87 876.42"/>
@@ -62141,7 +62135,7 @@
       <g>
         <path class="st852" d="M1091.35,879.67c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3891" d="M1088.33,878.52c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image11" data-name="image1" class="st819" transform="translate(1085 872.274)" xlink:href="#image13"/>
+        <g transform="translate(1085 872.274)"><ellipse cx="3.00" cy="2.80" rx="3.36" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.64" cy="2.20" rx="2.40" ry="1.80" fill="#3f7a46"/><ellipse cx="2.16" cy="1.60" rx="1.20" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <polygon class="st1029" points="1404.31 720.82 1403.14 719.94 1402.27 719.25 1401.7 719.2 1400.82 719.83 1399.73 720.82 1402.04 722.06 1402.04 722.04 1404.31 720.82"/>
@@ -62179,7 +62173,7 @@
       <g>
         <path class="st852" d="M1042.41,860.68c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3996" d="M1039.4,859.53c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image41" data-name="image4" class="st819" transform="translate(1037 853.274)" xlink:href="#image8"/>
+        <g transform="translate(1037 853.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <polygon class="st1029" points="1422.25 716.46 1421.09 715.58 1420.22 714.89 1419.65 714.84 1418.76 715.47 1417.67 716.46 1419.98 717.7 1419.98 717.68 1422.25 716.46"/>
@@ -62217,7 +62211,7 @@
       <g>
         <path class="st852" d="M1414.73,719.71c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3991" d="M1411.72,718.56c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image42" data-name="image4" class="st819" transform="translate(1409 712.274)" xlink:href="#image8"/>
+        <g transform="translate(1409 712.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <polygon class="st1029" points="1405.56 733.85 1404.4 732.97 1403.53 732.28 1402.96 732.23 1402.07 732.86 1400.98 733.85 1403.29 735.09 1403.29 735.07 1405.56 733.85"/>
@@ -62287,32 +62281,32 @@
       </g>
       <g>
         <path class="st3980" d="M1372.91,1052.84c0,.37-.84.4-.84,0v-2.83h.84v2.83Z"/>
-        <image class="st819" width="7" height="7" transform="translate(1369 1044.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAYAAAA1BOUGAAAAYElEQVR42p3JMQ6CQBRF0TsfI7HBVbgEE/dfEZYAugyjMwPv0UklBac96fa4WxbvT0Y56K5nnsOYAMI2lpGgvTSYzanUmVKFKjggIm1Zv6LkBYC5WZj6128TdPwT7DieK7PFKHclACG5AAAAAElFTkSuQmCC"/>
+        <g transform="translate(1369 1044.274)"><ellipse cx="3.50" cy="3.92" rx="3.92" ry="3.50" fill="#2f5f3a"/><ellipse cx="3.08" cy="3.08" rx="2.80" ry="2.52" fill="#3f7a46"/><ellipse cx="2.52" cy="2.24" rx="1.40" ry="1.19" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1392.71,1074.84c1-.04,1.83-.65,1.85-1.36s-.78-1.26-1.78-1.23c-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3982" d="M1389.69,1073.69c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image43" data-name="image4" class="st819" transform="translate(1387 1067.274)" xlink:href="#image8"/>
+        <g transform="translate(1387 1067.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1001.06,887.12c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3962" d="M998.04,885.98c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image44" data-name="image4" class="st819" transform="translate(995 879.27)" xlink:href="#image8"/>
+        <g transform="translate(995 879.27)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1301.03,816.46c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3984" d="M1298.01,815.31c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image45" data-name="image4" class="st819" transform="translate(1295 809.274)" xlink:href="#image8"/>
+        <g transform="translate(1295 809.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1314.57,809.25c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3983" d="M1311.55,808.1c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image31" data-name="image3" class="st819" transform="translate(1309 801.274)" xlink:href="#image7"/>
+        <g transform="translate(1309 801.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1352.26,834.59c.94-.04,1.72-.61,1.74-1.28.02-.67-.73-1.19-1.67-1.15-.83.03-1.54.48-1.7,1.06l-1.53.06c-.26,0-.25.4-.01.39l1.51-.06c.1.59.8,1.02,1.66.99h0Z"/>
         <path class="st3986" d="M1349.42,833.52c0,.26-.59.29-.59,0v-2h.59v2Z"/>
-        <use id="image5" class="st819" transform="translate(1347 827.274)" xlink:href="#image9"/>
+        <g transform="translate(1347 827.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st2091" d="M1205.3,900.1l4.24,2.24s.8-3.43.72-3.53-1.09-1.61-1.09-1.61l-4.21,2.34.34.57h0Z"/>
@@ -64048,73 +64042,73 @@
       <g>
         <path class="st852" d="M1358.25,838.11c.94-.03,1.72-.61,1.74-1.28.02-.67-.73-1.19-1.67-1.15-.83.03-1.54.48-1.7,1.06l-1.53.06c-.26,0-.25.4-.01.39l1.51-.06c.1.59.8,1.02,1.66.98h0Z"/>
         <path class="st3900" d="M1355.41,837.03c0,.26-.59.29-.59,0v-2h.59v2Z"/>
-        <use id="image51" data-name="image5" class="st819" transform="translate(1353 831.274)" xlink:href="#image9"/>
+        <g transform="translate(1353 831.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1364.04,841.44c.94-.04,1.72-.61,1.74-1.28.02-.67-.73-1.19-1.67-1.15-.83.03-1.54.48-1.7,1.06l-1.53.06c-.26,0-.25.4-.01.39l1.51-.06c.1.59.8,1.02,1.66.99h0Z"/>
         <path class="st3901" d="M1361.2,840.36c0,.26-.59.29-.59,0v-2h.59v2Z"/>
-        <image class="st819" width="4" height="5" transform="translate(1359 834.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAGCAYAAADkOT91AAAAOElEQVR42mNUMjX6//7dLwZublaGJ5fuMjJ9+/GHgYGBgeHXz78MDAwMDIwMDHwMyICJAQ0QFgAAaLsNAXYZMXMAAAAASUVORK5CYII="/>
+        <g transform="translate(1359 834.274)"><ellipse cx="2.00" cy="2.80" rx="2.24" ry="2.50" fill="#2f5f3a"/><ellipse cx="1.76" cy="2.20" rx="1.60" ry="1.80" fill="#3f7a46"/><ellipse cx="1.44" cy="1.60" rx="0.80" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1369.99,845.13c.94-.04,1.72-.61,1.74-1.28.02-.67-.73-1.19-1.67-1.15-.83.03-1.54.48-1.7,1.06l-1.53.06c-.26,0-.25.4-.01.39l1.51-.06c.1.59.8,1.02,1.66.99h0Z"/>
         <path class="st3933" d="M1367.15,844.05c0,.26-.59.29-.59,0v-2h.59v2Z"/>
-        <use id="image52" data-name="image5" class="st819" transform="translate(1364 838.274)" xlink:href="#image9"/>
+        <g transform="translate(1364 838.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1375.98,848.46c.94-.04,1.72-.61,1.74-1.28.02-.67-.73-1.19-1.67-1.15-.83.03-1.54.48-1.7,1.06l-1.53.06c-.26,0-.25.4-.01.39l1.52-.06c.1.59.8,1.02,1.66.99h-.01Z"/>
         <path class="st3932" d="M1373.14,847.38c0,.26-.59.29-.59,0v-2h.59v2Z"/>
-        <use id="image53" data-name="image5" class="st819" transform="translate(1370 841.274)" xlink:href="#image9"/>
+        <g transform="translate(1370 841.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1381.93,851.99c.94-.04,1.72-.61,1.74-1.28.02-.67-.73-1.19-1.67-1.15-.83.03-1.54.48-1.7,1.06l-1.53.06c-.26,0-.25.4-.01.39l1.52-.06c.1.59.8,1.02,1.66.99h-.01Z"/>
         <path class="st3941" d="M1379.09,850.92c0,.26-.59.29-.59,0v-2h.59v2Z"/>
-        <image class="st819" width="5" height="4" transform="translate(1376 845.274)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAOUlEQVR42mNUMjX6//7dLwZublaGJ5fuMjIwMDAwffvxh4GBgYHh18+/DDDAyMDAx4AOmBiwAKyCAHd2DP/19rPgAAAAAElFTkSuQmCC"/>
+        <g transform="translate(1376 845.274)"><ellipse cx="2.50" cy="2.24" rx="2.80" ry="2.00" fill="#2f5f3a"/><ellipse cx="2.20" cy="1.76" rx="2.00" ry="1.44" fill="#3f7a46"/><ellipse cx="1.80" cy="1.28" rx="1.00" ry="0.68" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1387.92,855.53c.94-.04,1.72-.61,1.74-1.28.02-.67-.73-1.19-1.67-1.15-.83.03-1.54.48-1.7,1.06l-1.53.06c-.26,0-.25.4-.01.39l1.51-.06c.1.59.8,1.02,1.66.99h0Z"/>
         <path class="st3940" d="M1385.08,854.45c0,.26-.59.29-.59,0v-2h.59v2Z"/>
-        <use id="image54" data-name="image5" class="st819" transform="translate(1382 848.274)" xlink:href="#image9"/>
+        <g transform="translate(1382 848.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1394.02,859.12c.94-.04,1.72-.61,1.74-1.28.02-.67-.73-1.19-1.67-1.15-.83.03-1.54.48-1.7,1.06l-1.53.06c-.26,0-.25.4-.01.39l1.52-.06c.1.59.8,1.02,1.66.99h-.01Z"/>
         <path class="st3939" d="M1391.18,858.04c0,.26-.59.29-.59,0v-2h.59v2Z"/>
-        <use id="image55" data-name="image5" class="st819" transform="translate(1388 852.274)" xlink:href="#image9"/>
+        <g transform="translate(1388 852.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <polygon class="st5260" points="1204.31 816.4 1186.53 826.85 1166.49 814.97 1184.28 804.5 1204.31 816.4"/>
       <g>
         <path class="st852" d="M1162.77,824.68c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3938" d="M1159.75,823.54c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image46" data-name="image4" class="st819" transform="translate(1157 817.274)" xlink:href="#image8"/>
+        <g transform="translate(1157 817.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1168.29,828.03c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3937" d="M1165.27,826.89c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image47" data-name="image4" class="st819" transform="translate(1162 820.274)" xlink:href="#image8"/>
+        <g transform="translate(1162 820.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1167.83,821.51c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3936" d="M1164.81,820.36c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image48" data-name="image4" class="st819" transform="translate(1162 814.274)" xlink:href="#image8"/>
+        <g transform="translate(1162 814.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1173.35,824.86c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3935" d="M1170.33,823.71c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image12" data-name="image1" class="st819" transform="translate(1167 817.274)" xlink:href="#image13"/>
+        <g transform="translate(1167 817.274)"><ellipse cx="3.00" cy="2.80" rx="3.36" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.64" cy="2.20" rx="2.40" ry="1.80" fill="#3f7a46"/><ellipse cx="2.16" cy="1.60" rx="1.20" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1328.86,810.57c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3934" d="M1325.84,809.42c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image49" data-name="image4" class="st819" transform="translate(1323 803.274)" xlink:href="#image8"/>
+        <g transform="translate(1323 803.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1334.81,814.38c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3716" d="M1331.79,813.24c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image6" data-name="image" class="st819" transform="translate(1329 806.274)" xlink:href="#image10"/>
+        <g transform="translate(1329 806.274)"><ellipse cx="2.50" cy="3.36" rx="2.80" ry="3.00" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.64" rx="2.00" ry="2.16" fill="#3f7a46"/><ellipse cx="1.80" cy="1.92" rx="1.00" ry="1.02" fill="#56935a"/></g>
       </g>
       <g>
         <path class="st852" d="M1341.19,818.2c1-.04,1.83-.65,1.85-1.36.02-.71-.78-1.26-1.78-1.23-.89.03-1.64.52-1.81,1.12l-1.62.06c-.28.01-.26.43-.01.42l1.61-.06c.1.63.85,1.08,1.76,1.05h0Z"/>
         <path class="st3715" d="M1338.17,817.05c0,.28-.63.3-.63,0v-2.13h.63v2.13Z"/>
-        <use id="image410" data-name="image4" class="st819" transform="translate(1335 810.274)" xlink:href="#image8"/>
+        <g transform="translate(1335 810.274)"><ellipse cx="2.50" cy="2.80" rx="2.80" ry="2.50" fill="#2f5f3a"/><ellipse cx="2.20" cy="2.20" rx="2.00" ry="1.80" fill="#3f7a46"/><ellipse cx="1.80" cy="1.60" rx="1.00" ry="0.85" fill="#56935a"/></g>
       </g>
       <g>
         <g>
