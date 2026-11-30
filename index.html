@@ -1546,6 +1546,26 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   });
 
 
+  /* Pistenlichter: Anflugfeuer (rot) und Randlampen (gelb) blinken ganz dezent (reines SVG, SMIL) */
+  (function () {
+    if (reduced) return;
+    const RED = [[1318.3, 812.2], [1322.4, 814.7], [1326.1, 817], [1329.7, 819.2], [1055.6, 968.8], [1059.7, 971.3], [1063.3, 973.6], [1067, 975.8], [1263.3, 936.9], [1267.4, 939.4], [1271.1, 941.7], [1274.7, 944], [1382.9, 862.3], [1386.7, 864.6], [1390.2, 866.8], [1393.6, 868.9]];
+    const YEL = [[1324.4, 825.7], [1051.9, 965.9], [1073.4, 980.7], [1089.7, 943], [1265.2, 932.8], [1283, 943.6], [1296.3, 844.9], [1391.6, 873.6], [1378.3, 886.8], [1286.9, 920.8], [1303, 930.9], [1388.6, 860.2]];
+    const bx = [1030, 790, 420, 215];
+    const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    e.setAttribute('viewBox', bx.join(' ')); e.setAttribute('aria-hidden', 'true'); e.setAttribute('class', 'mv');
+    e.style.left = (bx[0] / 2880 * 100) + '%'; e.style.top = (bx[1] / 1800 * 100) + '%';
+    e.style.width = (bx[2] / 2880 * 100) + '%'; e.style.height = (bx[3] / 1800 * 100) + '%';
+    let h = '<defs><radialGradient id="lgr"><stop offset="0" stop-color="#ff5a48"/><stop offset="1" stop-color="#ff5a48" stop-opacity="0"/></radialGradient><radialGradient id="lgy"><stop offset="0" stop-color="#ffe94d"/><stop offset="1" stop-color="#ffe94d" stop-opacity="0"/></radialGradient></defs>';
+    const add = (L, fill, r, dy, dur) => L.forEach((p, i) => {
+      h += '<circle cx="' + p[0] + '" cy="' + (p[1] + dy) + '" r="' + r + '" fill="url(#' + fill + ')" opacity="0"><animate attributeName="opacity" values="0;.55;0;0" keyTimes="0;.18;.5;1" dur="' + (dur + (i % 3) * .35).toFixed(2) + 's" begin="-' + ((i * 0.47) % dur).toFixed(2) + 's" repeatCount="indefinite"/></circle>';
+    });
+    add(RED, 'lgr', 2.4, -.3, 2.6); add(YEL, 'lgy', 1.8, -.4, 3.4);
+    e.innerHTML = h;
+    world.appendChild(e);
+  })();
+
+
   /* Landeanflug: Das Flugzeug sinkt von rechts oben auf die Piste, setzt am Pistenende auf und rollt auf der Piste nach links unten aus. */
   (function () {
     const b = [1270, 818, 28, 20], A = [420, -329], D = [14, 2], E = [-100, 67], T = 15, t0 = 3, kt = '.533';
@@ -1588,9 +1608,9 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       const T = (p, sc) => 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px) scale(' + sc + ')';
       e._wa = g.animate([
         { transform: T(P0, 1), opacity: 1, offset: 0, easing: 'cubic-bezier(.5,0,.9,.65)' },
-        { transform: T(P1, 1), opacity: 1, offset: .36, easing: 'cubic-bezier(.3,.04,.7,.5)' },
-        { transform: T(end, .12), opacity: 1, offset: 1 }
-      ], { duration: 12000, fill: 'forwards' });
+        { transform: T(P1, 1), opacity: 1, offset: .17, easing: 'cubic-bezier(.35,.1,.75,.7)' },
+        { transform: T(end, .42), opacity: 1, offset: 1 }
+      ], { duration: 26000, fill: 'forwards' });
     }, 6500);
   })();
 

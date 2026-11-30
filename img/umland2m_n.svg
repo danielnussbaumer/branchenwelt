@@ -2149,8 +2149,6 @@
 <path d="M15,713 L156,631" fill="none" stroke="#4e6eae" stroke-width="7" stroke-linejoin="round"/>
 <path d="M-618,167 L-208,-71" fill="none" stroke="#4e6eae" stroke-width="7" stroke-linejoin="round"/>
 <path d="M1562,1497 L1653,1548" fill="none" stroke="#4e6eae" stroke-width="12" stroke-linejoin="round"/>
-<path d="M-148.1 602.4L-173.8 571.8" stroke="#46639f" stroke-width="3" stroke-linecap="round"/>
-<path d="M-135.8 592.1L-161.5 561.5" stroke="#46639f" stroke-width="3" stroke-linecap="round"/>
 <path d="M-140.7 598.8L-168.9 565.1" stroke="#4e6eae" stroke-width="11"/>
 <polygon points="578,1378 591,1385 455,1465 441,1457" fill="#3b578d"/>
 <rect x="571" y="1387" width="4" height="9" fill="#2c4572"/>
