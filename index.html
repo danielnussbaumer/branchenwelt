@@ -517,21 +517,23 @@ body.map-entering .sm-copy,body.map-entering .sm-head{opacity:0}
 .sm-pan.open p,.sm-pan.open .sm-btn{opacity:1;transform:none}
 
 /* Kontakt + Footer */
-.sm-contact{position:relative;background:var(--sm-blue);color:#fff;padding:clamp(110px,12vw,170px) 0 clamp(110px,12vw,180px);overflow:hidden}
-.sm-cwave{position:absolute;left:0;right:0;top:-1px;width:100%;height:clamp(40px,6vw,90px);fill:#fff}
-.sm-contact::before,.sm-contact::after{content:"";position:absolute;border:1px solid rgba(255,255,255,.18);border-radius:50%;pointer-events:none}
-.sm-contact::before{width:900px;height:900px;left:48%;top:-120px}
-.sm-contact::after{width:1300px;height:1300px;left:-10%;top:30%}
-.sm-contact .sm-wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:start}
-.sm-contact small{display:block;margin-bottom:1rem;font-size:.85rem;font-weight:500;opacity:.9}
-.sm-contact h2{margin:0;font-size:clamp(2.1rem,3.6vw,3.1rem);line-height:1.1;font-weight:500}
-.sm-person{display:grid;grid-template-columns:auto 1fr;column-gap:1rem;row-gap:.35rem;align-items:center;padding-top:1rem}
-.sm-av{grid-row:span 2;width:60px;height:60px;border-radius:50%;background:#c9d6e2;overflow:hidden;align-self:start}
-.sm-person b{font-size:.9rem;font-weight:500;align-self:end}
-.sm-person span{font-size:.85rem;opacity:.9;align-self:start}
-.sm-cl{grid-column:1/-1;display:flex;align-items:center;gap:.6rem;margin-top:.7rem;font-size:.82rem}
-.sm-cl svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.sm-person .sm-btn{grid-column:1/-1;justify-self:start;margin-top:1rem}
+.sm-contact{position:relative;background:var(--sm-blue);color:#fff}
+.sm-cwave{display:block;width:100%;height:auto;position:relative;z-index:2;margin-bottom:-1px}
+.sm-cbody{position:relative;overflow:hidden;min-height:46.8vw;display:flex;align-items:center;padding:0 0 5vw}
+.sm-circ{position:absolute;left:23%;top:0;width:54.1%;height:auto;fill:none;stroke:#fff;pointer-events:none}
+.sm-contact .sm-wrap{position:relative;z-index:1;width:min(1100px,100% - 48px);display:grid;grid-template-columns:2.13fr 1fr;gap:3rem;align-items:center}
+.sm-contact small{display:block;margin-bottom:2rem;font-size:clamp(1rem,1.4vw,1.25rem);font-weight:600;opacity:1}
+.sm-contact h2{margin:0;font-size:clamp(2.2rem,4.45vw,4rem);line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.sm-person{display:flex;flex-direction:column;align-items:flex-start;padding-top:0;font-size:clamp(1rem,1.4vw,1.25rem)}
+.sm-av{position:relative;width:72px;height:72px;border-radius:50%;background:#dfe5ec;overflow:hidden;margin-bottom:1.6rem}
+.sm-av svg,.sm-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sm-person b{font-size:1em;font-weight:700}
+.sm-person span{margin-top:.5rem;font-size:1em;font-weight:400;opacity:1}
+.sm-cl{display:flex;align-items:center;gap:1rem;margin-top:1.1rem;font-size:1em}
+.sm-person span+.sm-cl{margin-top:1.9rem}
+.sm-cl svg{width:20px;height:20px;flex:none;stroke:#fff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.sm-person .sm-btn{margin-top:1.9rem;height:57px;padding:0 1.85rem;font-size:1.1rem;font-weight:500;background:#fff;color:var(--sm-ink)}
+.sm-person .sm-btn.sm-white{color:#14142b}
 .sm-foot{position:relative;background:var(--sm-blue);color:#fff;padding:0 0 0}
 .sm-foot .sm-wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:2rem;align-items:start;padding:0 0 6rem}
 .sm-foot h4{margin:0 0 1rem;font-size:.72rem;font-weight:400;opacity:.8}
@@ -590,7 +592,9 @@ body.night #mapview{background:#0b1633}
  .sm-feat p{max-width:none}
  .sm-faq .sm-wrap{grid-template-columns:1fr;gap:1.2rem}
  .sm-contact .sm-wrap{grid-template-columns:1fr}
- .sm-person{padding-top:0}
+ .sm-cbody{min-height:0;padding:64px 0 72px}
+ .sm-circ{left:-20%;width:140%}
+ .sm-contact .sm-wrap{width:calc(100% - 40px);gap:2.5rem}
  .sm-foot .sm-wrap{grid-template-columns:1fr;padding-bottom:3rem}
  .sm-foot .sm-logo{order:9;justify-self:center;margin-top:1rem}
  .sm-legal .sm-wrap{flex-direction:column}
@@ -656,12 +660,13 @@ body.night #mapview{background:#0b1633}
 
 <section class="sm-faq"><div class="sm-wrap"><div class="sm-r"><small>FAQ</small><h2>Finden Sie Ihre Antworten</h2></div><div class="sm-acc" id="acc"><div class="sm-r" style="--i:0"><button type="button" aria-expanded="false" aria-controls="p0">Lorem ipsum dolor sit amet, consetetur sadipscing<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="sm-pan" id="p0" role="region"><div><p>Richtext lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p><a class="sm-btn sm-sm" href="#">Button via Richtext</a></div></div></div><div class="sm-r" style="--i:1"><button type="button" aria-expanded="false" aria-controls="p1">Magna aliquyam erat, sed diam voluptua<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="sm-pan" id="p1" role="region"><div><p>Richtext lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p><a class="sm-btn sm-sm" href="#">Button via Richtext</a></div></div></div><div class="sm-r" style="--i:2"><button type="button" aria-expanded="true" aria-controls="p2">Lorem ipsum dolor sit amet, consetetur sadipscing<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="sm-pan open" id="p2" role="region"><div><p>Richtext lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p><a class="sm-btn sm-sm" href="#">Button via Richtext</a></div></div></div><div class="sm-r" style="--i:3"><button type="button" aria-expanded="false" aria-controls="p3">Sed diam nonumy eirmod tempor invidunt ut labore et dolore<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="sm-pan" id="p3" role="region"><div><p>Richtext lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p><a class="sm-btn sm-sm" href="#">Button via Richtext</a></div></div></div><div class="sm-r" style="--i:4"><button type="button" aria-expanded="false" aria-controls="p4">Magna aliquyam erat, sed diam voluptua<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="sm-pan" id="p4" role="region"><div><p>Richtext lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p><a class="sm-btn sm-sm" href="#">Button via Richtext</a></div></div></div></div></div></section>
 
-<section class="sm-contact"><svg class="sm-cwave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0v34C200 40 330 36 520 26 640 20 720 10 860 24c200 20 380 44 580 36V0z"/></svg>
+<section class="sm-contact"><svg class="sm-cwave" viewBox="0 0 1600 98" preserveAspectRatio="none" aria-hidden="true"><rect width="1600" height="98" fill="#fff"/><path d="M358.704 39.6345H0V98H1600V0H559.717C542.314 0 524.984 2.27167 508.168 6.75745L410.254 32.8771C393.438 37.3628 376.108 39.6345 358.704 39.6345Z" fill="#0072BA"/></svg>
+ <div class="sm-cbody"><svg class="sm-circ" viewBox="0 0 866 683" aria-hidden="true"><path d="M0.140625 481.303C202.074 529.792 411.757 418.047 481.158 217.719C483.01 212.414 484.612 207.076 486.211 201.751C486.344 201.307 486.477 200.863 486.611 200.419" stroke-width="1.2" stroke="url(#kr0)" stroke-opacity="0.3"/><path d="M809.102 762.648C793.011 708.658 765.607 657.039 726.36 611.558C623.036 492.61 465.901 447.578 322.445 481.677" stroke-width="1.2" stroke="url(#kr1)" stroke-opacity="0.3"/><path d="M648.956 -80.4946C610.244 -39.5641 579.243 9.97726 559.479 66.7073C508.129 215.662 547.697 374.261 648.956 481.448" stroke-width="1.2" stroke="url(#kr2)" stroke-opacity="0.3"/><defs><radialGradient id="kr0" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-0.676288 351.683) scale(1292.98 160.796)"><stop offset="0.5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><radialGradient id="kr1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(613.193 520.07) rotate(120) scale(297.514 309.286)"><stop offset="0.5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><radialGradient id="kr2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(536.832 210.457) scale(297.514 309.286)"><stop offset="0.5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient></defs></svg>
  <div class="sm-wrap"><div class="sm-r"><small>Gemeinsam im Austausch</small><h2>Wir freuen uns auf<br>das Gespräch.</h2></div>
- <div class="sm-person sm-r" style="--i:2"><div class="sm-av"><svg viewBox="0 0 60 60"><circle cx="30" cy="24" r="10" fill="#8fa5ba"/><path d="M8 60c2-16 12-22 22-22s20 6 22 22z" fill="#8fa5ba"/></svg></div><b>Vorname Nachname</b><span>Produkt Beratung</span>
- <div class="sm-cl"><svg class="sm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+41 00 000 00 00</div>
- <div class="sm-cl"><svg class="sm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-9 16-2-7-7-2z"/><path d="m21 4-11 9"/></svg>name@beispiel.ch</div>
- <a class="sm-btn sm-white" href="#">Kontaktformular</a></div></div></section>
+ <div class="sm-person sm-r" style="--i:2"><div class="sm-av"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="24" r="10" fill="#8fa5ba"/><path d="M8 60c2-16 12-22 22-22s20 6 22 22z" fill="#8fa5ba"/></svg><img src="img/kontakt.jpg" alt="" onerror="this.remove()"></div><b>Marion Schmid</b><span>Produkt Beratung Swissmem</span>
+ <div class="sm-cl"><svg class="sm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+41 44 384 00 00</div>
+ <div class="sm-cl"><svg class="sm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-9 16-2-7-7-2z"/><path d="m21 4-11 9"/></svg>marion.schmid@swissmem.ch</div>
+ <a class="sm-btn sm-white" href="#">Kontaktformular</a></div></div></div></section>
 
 <footer class="sm-foot"><div class="sm-wrap">
  <a class="sm-logo sm-r" href="#" aria-label="Swissmem"><img src="img/logo.svg" alt="Swissmem" width="140" height="41"></a>
