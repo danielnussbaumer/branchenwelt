@@ -2265,12 +2265,44 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     loadDetails();
     go(to);
   }
+  /* Weiches Zoomen: Das Mausrad setzt nur ein Ziel, die Kamera läuft pro Bild darauf zu (fliessend statt ruckartig) */
+  let zt = null, zraf = 0, iraf = 0;
+  function stopMotion() { cancelAnimationFrame(zraf); cancelAnimationFrame(iraf); zraf = 0; iraf = 0; zt = null; }
+  function zstep() {
+    zraf = 0;
+    if (!zt || busy) { zt = null; return; }
+    const s0 = L.cam.s, r = zt.s / s0;
+    if (Math.abs(Math.log(r)) < .003) { zoomAt(zt.px, zt.py, r, false); zt = null; return; }
+    zoomAt(zt.px, zt.py, Math.pow(r, .2), false);
+    if (L.cam.s === s0) { zt = null; return; }
+    zraf = requestAnimationFrame(zstep);
+  }
+  /* Auslaufen nach dem Ziehen: Die Karte gleitet mit der Wischgeschwindigkeit weiter und bremst sanft ab */
+  function glide(vx, vy) {
+    let last = performance.now();
+    const step = (now) => {
+      const dt = Math.min(40, now - last); last = now;
+      if (busy) { iraf = 0; return; }
+      const f = Math.pow(.94, dt / 16.7); vx *= f; vy *= f;
+      const x0 = L.cam.tx, y0 = L.cam.ty;
+      L.cam = clamp({ s: L.cam.s, tx: x0 + vx * dt, ty: y0 + vy * dt });
+      paint(false); updateDetails();
+      if (Math.hypot(vx, vy) < .03 || (L.cam.tx === x0 && L.cam.ty === y0)) { iraf = 0; afterManual(); return; }
+      iraf = requestAnimationFrame(step);
+    };
+    iraf = requestAnimationFrame(step);
+  }
   stage.addEventListener('wheel', (e) => {
     e.preventDefault();
     if (busy) return;
+    cancelAnimationFrame(iraf); iraf = 0;
     const unit = e.deltaMode === 1 ? 16 : 1;
     const k = e.ctrlKey ? .012 : .0018;
-    zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * unit * k), 'fast');
+    const base = zt ? zt.s : L.cam.s;
+    const s = Math.min(MAX_ZOOM, Math.max(1, base * Math.exp(-e.deltaY * unit * k)));
+    if (reduced) { zoomAt(e.clientX, e.clientY, s / L.cam.s, 'fast'); return; }
+    zt = { s, px: e.clientX, py: e.clientY };
+    if (!zraf) zraf = requestAnimationFrame(zstep);
   }, { passive: false });
 
   const pts = new Map();
@@ -2281,9 +2313,10 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   let drag = null;
   stage.addEventListener('pointerdown', (e) => {
     if (busy) return;
+    stopMotion();
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pts.size === 2) { drag = null; wasDrag = true; pinch = { ...pinchState(), s: L.cam.s }; return; }
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, tx: L.cam.tx, ty: L.cam.ty, moved: false };
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, tx: L.cam.tx, ty: L.cam.ty, moved: false, sm: [] };
   });
   stage.addEventListener('pointermove', (e) => {
     if (pts.has(e.pointerId)) pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -2299,16 +2332,27 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       drag.moved = true; wasDrag = true; stage.classList.add('dragging');
       try { stage.setPointerCapture(e.pointerId); } catch (_) {}
     }
-    if (drag.moved) { L.cam = clamp({ s: L.cam.s, tx: drag.tx + dx, ty: drag.ty + dy }); paint(false); updateDetails(); }
+    if (drag.moved) {
+      const t = performance.now(); drag.sm.push({ t, x: e.clientX, y: e.clientY }); if (drag.sm.length > 6) drag.sm.shift();
+      L.cam = clamp({ s: L.cam.s, tx: drag.tx + dx, ty: drag.ty + dy }); paint(false); updateDetails();
+    }
   });
   const endDrag = (e) => {
     pts.delete(e.pointerId);
     if (pinch && pts.size < 2) { pinch = null; drag = null; setTimeout(() => { wasDrag = false; }, 0); return; }
     if (!drag || e.pointerId !== drag.id) return;
-    const moved = drag.moved;
+    const moved = drag.moved, sm = drag.sm || [];
     drag = null; stage.classList.remove('dragging');
     setTimeout(() => { wasDrag = false; }, 0);
-    if (moved) afterManual();
+    if (moved) {
+      let gl = false;
+      const a = sm[0], z = sm[sm.length - 1];
+      if (!reduced && e.type === 'pointerup' && z && a && z !== a && performance.now() - z.t < 80 && z.t - a.t > 10) {
+        const vx = (z.x - a.x) / (z.t - a.t), vy = (z.y - a.y) / (z.t - a.t);
+        if (Math.hypot(vx, vy) > .15) { gl = true; glide(vx, vy); }
+      }
+      if (!gl) afterManual();
+    }
     else if (e.type === 'pointerup' && !e.target.closest('.hs') && focused) closeCard();
   };
   stage.addEventListener('pointerup', endDrag);
