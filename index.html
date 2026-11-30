@@ -1863,6 +1863,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   /* Nach der Bewegung neu rastern: ohne GPU-Layer wird die Grafik in der echten Zoomstufe scharf gezeichnet (iOS skaliert sonst ein Bitmap hoch) */
   let settleT = 0;
   function crisp() {
+    if (typeof drag !== 'undefined' && drag && drag.moved) { settleT = setTimeout(crisp, 200); return; }   /* nicht mitten im Ziehen neu rastern (verursacht Ruckler) */
     pauseAnims(false);
     world.classList.remove('zooming');
     if (sky) sky.classList.remove('moving');
@@ -2269,7 +2270,20 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     go(to);
   }
   /* Weiches Zoomen: Das Mausrad setzt nur ein Ziel, die Kamera läuft pro Bild darauf zu (fliessend statt ruckartig) */
-  let zt = null, zraf = 0, iraf = 0;
+  let zt = null, zraf = 0, iraf = 0, dragRaf = 0, lastDet = 0;
+  /* Schlankes Neuzeichnen beim Verschieben: nur die Verschiebung setzen; Pillen, Details und Wolken folgen gedrosselt */
+  function paintPan() {
+    if (!animPaused) { paint(false); return; }
+    world.style.transform = 'translate3d(' + L.cam.tx + 'px,' + L.cam.ty + 'px,0) scale(' + L.cam.s + ')';
+    clearTimeout(settleT); settleT = setTimeout(crisp, 120);
+  }
+  function dragFrame(now) {
+    dragRaf = 0;
+    if (!drag || !drag.moved) return;
+    L.cam = clamp({ s: L.cam.s, tx: drag.tx + drag.dx, ty: drag.ty + drag.dy });
+    paintPan();
+    if (now - lastDet > 90) { lastDet = now; updateDetails(); }
+  }
   function stopMotion() { cancelAnimationFrame(zraf); cancelAnimationFrame(iraf); zraf = 0; iraf = 0; zt = null; }
   function zstep() {
     zraf = 0;
@@ -2289,7 +2303,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       const f = Math.pow(.94, dt / 16.7); vx *= f; vy *= f;
       const x0 = L.cam.tx, y0 = L.cam.ty;
       L.cam = clamp({ s: L.cam.s, tx: x0 + vx * dt, ty: y0 + vy * dt });
-      paint(false); updateDetails();
+      paintPan(); if (now - lastDet > 90) { lastDet = now; updateDetails(); }
       if (Math.hypot(vx, vy) < .03 || (L.cam.tx === x0 && L.cam.ty === y0)) { iraf = 0; afterManual(); return; }
       iraf = requestAnimationFrame(step);
     };
@@ -2337,7 +2351,8 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     }
     if (drag.moved) {
       const t = performance.now(); drag.sm.push({ t, x: e.clientX, y: e.clientY }); if (drag.sm.length > 6) drag.sm.shift();
-      L.cam = clamp({ s: L.cam.s, tx: drag.tx + dx, ty: drag.ty + dy }); paint(false); updateDetails();
+      drag.dx = dx; drag.dy = dy;
+      if (!dragRaf) dragRaf = requestAnimationFrame(dragFrame);
     }
   });
   const endDrag = (e) => {
@@ -2345,6 +2360,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     if (pinch && pts.size < 2) { pinch = null; drag = null; setTimeout(() => { wasDrag = false; }, 0); return; }
     if (!drag || e.pointerId !== drag.id) return;
     const moved = drag.moved, sm = drag.sm || [];
+    if (moved && dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = 0; L.cam = clamp({ s: L.cam.s, tx: drag.tx + drag.dx, ty: drag.ty + drag.dy }); paintPan(); updateDetails(); }
     drag = null; stage.classList.remove('dragging');
     setTimeout(() => { wasDrag = false; }, 0);
     if (moved) {
