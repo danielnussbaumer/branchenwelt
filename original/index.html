@@ -1939,6 +1939,14 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     void world.offsetWidth;
     world.style.transition = t;
     pillsReal();
+    /* iOS: Die Vektorbilder bleiben sonst im Raster der alten Zoomstufe (verpixelt) – einmal unsichtbar schalten erzwingt ein Neuzeichnen in der echten Auflösung */
+    if (mobile()) {
+      const ims = [...world.querySelectorAll(':scope > img, .detail.open > img')];
+      const o = ims.map((m) => m.style.display);
+      ims.forEach((m) => { m.style.display = 'none'; });
+      void world.offsetWidth;
+      ims.forEach((m, i) => { m.style.display = o[i]; });
+    }
   }
   function camHome(animate = true) { L.cam = clamp(homeCam()); paint(animate); }
   function camAt(o, animate = true) {
