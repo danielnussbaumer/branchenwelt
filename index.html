@@ -1539,13 +1539,54 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       const end = [P1[0] + DIR[0] * U, P1[1] + DIR[1] * U];
       g.setAttribute('transform', '');
       const T = (p, sc) => 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px) scale(' + sc + ')';
-      g.animate([
+      e._wa = g.animate([
         { transform: T(P0, 1), opacity: 1, offset: 0, easing: 'cubic-bezier(.5,0,.9,.65)' },
         { transform: T(P1, 1), opacity: 1, offset: .36, easing: 'cubic-bezier(.3,.04,.7,.5)' },
         { transform: T(end, .28), opacity: 1, offset: .98 },
         { transform: T(end, .28), opacity: 0, offset: 1 }
       ], { duration: 12000, fill: 'forwards' });
     }, 6500);
+  })();
+
+
+  /* Fahrzeuge: Ist eine einmalige Fahrt durchgelaufen und das Fahrzeug nicht mehr im Bild, startet sie beim nächsten Sichtkontakt von vorn */
+  (function () {
+    if (reduced || !('IntersectionObserver' in window)) return;
+    const items = new Map();
+    world.querySelectorAll('svg.mv').forEach((svg) => {
+      let end = 0, t0 = Infinity;
+      svg.querySelectorAll('animate,animateTransform').forEach((a) => {
+        if (a.getAttribute('fill') !== 'freeze' || a.hasAttribute('repeatCount')) return;
+        const b = parseFloat(a.getAttribute('begin')) || 0, d = parseFloat(a.getAttribute('dur')) || 0;
+        end = Math.max(end, b + d); t0 = Math.min(t0, b);
+      });
+      if (end) items.set(svg, { svg, end, t0, reset: false });
+      else if (svg.querySelector('.fl')) items.set(svg, { svg, wa: true, reset: false });
+    });
+    const done = (it) => {
+      try { return it.wa ? !!it.svg._wa && it.svg._wa.playState === 'finished' : it.svg.getCurrentTime() >= it.end; } catch (_) { return false; }
+    };
+    const rewind = (it) => {
+      try {
+        if (it.wa) { it.svg._wa.pause(); it.svg._wa.currentTime = 0; }
+        else it.svg.setCurrentTime(0);
+        it.reset = true;
+      } catch (_) {}
+    };
+    const start = (it) => {
+      it.reset = false;
+      try {
+        if (it.wa) { it.svg._wa.currentTime = 0; setTimeout(() => { if (!it.reset) it.svg._wa.play(); }, 400); }
+        else it.svg.setCurrentTime(Math.max(0, it.t0 - .4));
+      } catch (_) {}
+    };
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      const it = items.get(en.target);
+      if (!it) return;
+      if (en.isIntersecting) { if (it.reset) start(it); else if (done(it)) { rewind(it); start(it); } }
+      else if (!it.reset && done(it)) rewind(it);
+    }));
+    items.forEach((it) => io.observe(it.svg));
   })();
 
 
