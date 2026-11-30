@@ -167,6 +167,8 @@ body[data-card="open"] .hint,body[data-card="peek"] .hint,body[data-view]:not([d
 body.switching .world .hs{opacity:0!important;pointer-events:none;transition:opacity .4s ease}
 .chips{transition:opacity .4s ease}
 body.switching .chips{opacity:0;pointer-events:none}
+body.switching .hint{opacity:0}
+body.sw-in[data-view="overview"]:not([data-card="open"]):not([data-card="peek"]) .hint{animation:fadein .9s ease .1s backwards}
 body.sw-in:not([data-card="open"]):not([data-card="peek"]) .chips{animation:chipsin .9s cubic-bezier(.16,1,.3,1) .1s backwards}
 body.sw-in .world .hs{animation:hsin .8s ease .1s backwards}
 @keyframes hsin{from{opacity:0}}
