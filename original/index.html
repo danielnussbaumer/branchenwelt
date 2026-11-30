@@ -2750,7 +2750,8 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     api.reset();
     mv.classList.remove('live');
     const heroOk = himg.classList.contains('on') && himg.naturalWidth > 0 && scrollY < hero.offsetHeight;
-    const morph = !reduced && !direct && heroOk && !!Element.prototype.animate;
+    const isReload = ((performance.getEntriesByType('navigation')[0] || {}).type === 'reload');
+    const morph = !reduced && !direct && !isReload && heroOk && !!Element.prototype.animate;
     let anim = Promise.resolve(), m = null;
     if (morph) {
       /* Hero wird zur Karte: das Hero-Bild gleitet an die Position der Karten-Übersicht, dann übernimmt die echte Karte nahtlos */
@@ -2766,12 +2767,15 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     }
     requestAnimationFrame(() => mv.classList.add('show'));
     const spin = setTimeout(() => { if (my === opening) loadEl.classList.add('on'); }, 1800);
-    Promise.all([anim, Promise.race([Promise.all([api.ready, dayReady]), new Promise((r) => setTimeout(r, direct ? 2500 : 6000))])]).then(() => {
+    if (window.__dbg) window.__dbg('openMap morph=' + morph + ' direct=' + direct);
+    Promise.all([Promise.race([anim, new Promise((r) => setTimeout(r, 2600))]), Promise.race([Promise.all([api.ready, dayReady]), new Promise((r) => setTimeout(r, direct ? 2500 : 6000))])]).then(() => {
       clearTimeout(spin);
+      if (window.__dbg) window.__dbg('openMap then my=' + my + ' opening=' + opening + ' show=' + mv.classList.contains('show'));
       if (my !== opening || !mv.classList.contains('show')) { if (m) m.remove(); return; }
       loadEl.classList.remove('on');
       api.reset();
       mv.classList.add('live');
+      if (window.__dbg) window.__dbg('live');
       if (!direct) api.playPops(); else api.loadDetails(location.hash.replace(/^#karte-?/, ''));
       api.fromHash(direct);
       if (m) requestAnimationFrame(() => requestAnimationFrame(() => m.remove()));
