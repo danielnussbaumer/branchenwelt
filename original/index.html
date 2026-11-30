@@ -1265,6 +1265,7 @@ body.night #mapview{background:#0b1633}
 
 
 </div>
+<script>if(/[?&]debug\b/.test(location.search)){(function(){var d;function box(){if(!d){d=document.createElement('pre');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;margin:0;padding:8px;background:rgba(0,0,0,.85);color:#7CFC00;font:11px/1.3 monospace;white-space:pre-wrap;max-height:60vh;overflow:auto;pointer-events:none';(document.body||document.documentElement).appendChild(d)}return d}function log(t){try{box().textContent+=t+'\n'}catch(e){}}window.__dbg=log;log('nav='+((performance.getEntriesByType('navigation')[0]||{}).type)+' hash0='+location.hash+' ref='+document.referrer.slice(0,40));addEventListener('error',function(e){log('ERR '+e.message+' @'+(e.lineno||'')+':'+(e.colno||''))});addEventListener('unhandledrejection',function(e){log('REJ '+(e.reason&&e.reason.message||e.reason))});addEventListener('pageshow',function(e){log('pageshow persisted='+e.persisted)});var n=0;var iv=setInterval(function(){n++;var m=document.getElementById('mapview');log('t'+n+'s mv='+(m?m.className:'-')+' hash='+location.hash);if(n>=10)clearInterval(iv)},1000)})()}</script>
 <script>/* Aktualisieren in einer Zoomstufe (#karte-bereich): immer in der Ausgangsansicht der Karte starten */try{if(/^#karte-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#karte')}catch(e){}</script>
 <script>
 window.__bootMap = function () {
