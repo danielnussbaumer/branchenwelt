@@ -1659,6 +1659,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     let busy = false;
     const swap = (on) => {
       document.body.classList.toggle('night', on);
+      sharpOff(); setTimeout(() => { if (mobile() && L.cam.s > 1.15) sharpDraw(); }, 900);
       world.querySelectorAll('img').forEach((im) => {
         const u = im.getAttribute('src') || '';
         if (/(landscape_v|fertigung|prozess|sicherheit|enabling)(_n)?\.svg$/.test(u)) im.src = u.replace(/(_n)?\.svg$/, on ? '_n.svg' : '.svg');
@@ -1913,6 +1914,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     });
   }
   function paint(animate = true) {
+    sharpOff();
     pauseAnims(true);
     readable();
     if (!world._zm) { world._zm = true; world.classList.add('zooming'); }
@@ -1939,14 +1941,48 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     void world.offsetWidth;
     world.style.transition = t;
     pillsReal();
-    /* iOS: Die Vektorbilder bleiben sonst im Raster der alten Zoomstufe (verpixelt) – einmal unsichtbar schalten erzwingt ein Neuzeichnen in der echten Auflösung */
-    if (mobile() && !(typeof pts !== 'undefined' && pts.size)) {
-      const ims = [...world.querySelectorAll(':scope > img, .detail.open > img')];
-      const o = ims.map((m) => m.style.display);
-      ims.forEach((m) => { m.style.display = 'none'; });
-      void world.offsetWidth;
-      ims.forEach((m, i) => { m.style.display = o[i]; });
+    if (mobile() && L.cam.s > 1.15 && !(typeof pts !== 'undefined' && pts.size)) sharpDraw(); else sharpOff();
+  }
+  /* iOS Safari rastert SVG-<img> nur in der Layoutgrösse und skaliert sie beim Zoomen hoch (unscharf).
+     In Ruhe (Mobile) zeichnen wir deshalb den sichtbaren Ausschnitt per Canvas in echter Bildschirmauflösung; die Bilder werden dann ausgeblendet. */
+  var cvEl = null, cvOn = false, cvDrawn = [];
+  function sharpOff() {
+    if (!cvOn) return;
+    cvOn = false;
+    cvDrawn.forEach((m) => { m.style.visibility = ''; }); cvDrawn = [];
+    if (cvEl) cvEl.style.display = 'none';
+  }
+  function sharpDraw() {
+    const sr = stage.getBoundingClientRect(), dpr = Math.min(3, window.devicePixelRatio || 1);
+    if (!cvEl) {
+      cvEl = document.createElement('canvas'); cvEl.setAttribute('aria-hidden', 'true');
+      cvEl.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;display:none';
     }
+    if (cvEl.parentNode !== stage) stage.insertBefore(cvEl, world);
+    const W = Math.round(sr.width * dpr), H = Math.round(sr.height * dpr);
+    if (cvEl.width !== W || cvEl.height !== H) { cvEl.width = W; cvEl.height = H; }
+    const g = cvEl.getContext('2d'); if (!g) return;
+    g.clearRect(0, 0, W, H);
+    const ims = [...world.querySelectorAll(':scope > img, .detail > img')], done = [];
+    const keep = [];
+    ims.forEach((m) => {
+      const det = m.parentNode.classList.contains('detail');
+      const op = det ? parseFloat(getComputedStyle(m.parentNode).opacity) : 1;
+      if (!(op > .02) || !m.complete || !m.naturalWidth || !m.naturalHeight) { if (det && !(op > .02)) return; keep.push(m); return; }
+      const r = m.getBoundingClientRect(), x0 = Math.max(r.left, sr.left), y0 = Math.max(r.top, sr.top), x1 = Math.min(r.right, sr.right), y1 = Math.min(r.bottom, sr.bottom);
+      if (x1 <= x0 || y1 <= y0) { done.push(m); return; }
+      try {
+        g.save(); g.beginPath(); g.rect((x0 - sr.left) * dpr, (y0 - sr.top) * dpr, (x1 - x0) * dpr, (y1 - y0) * dpr); g.clip();
+        g.globalAlpha = op;
+        g.drawImage(m, (r.left - sr.left) * dpr, (r.top - sr.top) * dpr, r.width * dpr, r.height * dpr);
+        g.restore();
+        done.push(m);
+      } catch (_) { keep.push(m); }
+    });
+    g.globalAlpha = 1;
+    cvDrawn.forEach((m) => { if (!done.includes(m)) m.style.visibility = ''; });
+    done.forEach((m) => { m.style.visibility = 'hidden'; });
+    cvDrawn = done; cvEl.style.display = 'block'; cvOn = true;
   }
   function camHome(animate = true) { L.cam = clamp(homeCam()); paint(animate); }
   function camAt(o, animate = true) {
