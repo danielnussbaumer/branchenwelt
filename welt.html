@@ -1270,7 +1270,7 @@ const IMG_DIR = 'img/';
 let NIGHT0 = false; try { NIGHT0 = localStorage.getItem('bw-night') === '1'; } catch (e) {}
 if (NIGHT0) document.body.classList.add('night');
 const nsrc = (f) => document.body.classList.contains('night') ? f.replace('.svg', '_n.svg') : f;
-const SCENE = { src:'landscape_v.svg', w:2880, h:1800, mobileW:2.6, view:[240,254,2339,1409], pad:.06 };
+const SCENE = { src:'landscape_w.svg', w:2880, h:1800, mobileW:2.6, view:[240,254,2339,1409], pad:.08 };
 
 /* Detailbilder liegen deckungsgleich in der Landschaft.
    place = Lage des Detailbilds in der Landschaft: k = Massstab, x/y = obere linke Ecke (Landschaftspixel).
@@ -1381,10 +1381,10 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   const ready = new Promise((res) => { if (base.decode) base.decode().then(res, res); else base.onload = res; });
   /* Erweiterte Welt: Umland (Felder, Wälder, Berge, Meer) hinter der Kachel, 3x so gross wie die Szene */
   const umland = document.createElement('img');
-  umland.src = IMG_DIR + nsrc('umland.svg'); umland.alt = ''; umland.decoding = 'async'; umland.setAttribute('aria-hidden', 'true');
-  umland.style.cssText = 'position:absolute;left:-100%;top:-100%;width:300%;height:300%;max-width:none;z-index:1';
-  world.appendChild(base);
+  umland.src = IMG_DIR + nsrc('umland2.svg'); umland.alt = ''; umland.decoding = 'async'; umland.setAttribute('aria-hidden', 'true');
+  umland.style.cssText = 'position:absolute;left:-100%;top:-100%;width:300%;height:300%;max-width:none;z-index:-1';
   world.appendChild(umland);
+  world.appendChild(base);
 
   /* Wolken: weiches Rauschen (feTurbulence) in einer Ellipse, reines SVG, per SMIL bewegt */
   let sky = null;
@@ -1627,7 +1627,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       document.body.classList.toggle('night', on);
       world.querySelectorAll('img').forEach((im) => {
         const u = im.getAttribute('src') || '';
-        if (/(landscape_v|umland|fertigung|prozess|sicherheit|enabling)(_n)?\.svg$/.test(u)) im.src = u.replace(/(_n)?\.svg$/, on ? '_n.svg' : '.svg');
+        if (/(landscape_w|umland2|fertigung|prozess|sicherheit|enabling)(_n)?\.svg$/.test(u)) im.src = u.replace(/(_n)?\.svg$/, on ? '_n.svg' : '.svg');
       });
     };
     b.addEventListener('click', () => {
@@ -1635,7 +1635,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       const on = !document.body.classList.contains('night');
       document.body.classList.add('switching'); dusk.classList.add('on');
       const urls = [...world.querySelectorAll('img')].map((im) => im.getAttribute('src') || '')
-        .filter((u) => /(landscape_v|umland|fertigung|prozess|sicherheit|enabling)(_n)?\.svg$/.test(u))
+        .filter((u) => /(landscape_w|umland2|fertigung|prozess|sicherheit|enabling)(_n)?\.svg$/.test(u))
         .map((u) => u.replace(/(_n)?\.svg$/, on ? '_n.svg' : '.svg'));
       const pre = urls.map((u) => new Promise((res) => { const i = new Image(); i.onload = i.onerror = res; i.src = u; }));
       Promise.all([...pre, new Promise((r) => setTimeout(r, 450))]).then(() => {
@@ -2505,7 +2505,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
 
   /* Hero-Bild: erst nach dem ersten Bildaufbau laden, dann weich einblenden. Die Datei ist zugleich die Grundlage der Karte (liegt danach im Cache). */
   const himg = $('#heroimg');
-  const LAND = 'img/landscape_v.svg';
+  const LAND = 'img/landscape_w.svg';
   /* Das Hero zeigt nur einen Ausschnitt der Landschaft: eine zugeschnittene, leichtere Datei (gleiche Pixel, weniger Rasterfläche) */
   const mq = matchMedia('(max-width:860px)'), hbox = $('#herobox');
   let heroLoaded = false;
