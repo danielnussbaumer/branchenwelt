@@ -2593,6 +2593,11 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   ['pointerenter', 'touchstart', 'focus'].forEach((ev) => cta.addEventListener(ev, warm, { passive: true }));
   if ('requestIdleCallback' in window && matchMedia('(hover:hover)').matches) addEventListener('load', () => requestIdleCallback(() => { if (!slow() && !isMapHash()) warm(); }, { timeout: 6000 }));
 
+  let umP = null;
+  function umPre() { // Umland vorab laden und dekodieren (max. 1,5 s warten), damit die Kamerafahrt nicht auf dunklem Grund startet
+    if (!umP) { const i = new Image(); i.src = 'img/umland2.svg'; umP = Promise.race([(i.decode ? i.decode() : Promise.resolve()).catch(() => {}), new Promise((r) => setTimeout(r, 1500))]); }
+    return umP;
+  }
   function openMap() {
     if (mv.classList.contains('show')) return;
     const my = ++opening;
@@ -2608,20 +2613,29 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     mv.classList.remove('live');
     const heroOk = himg.classList.contains('on') && himg.naturalWidth > 0 && scrollY < hero.offsetHeight;
     const morph = !reduced && !direct && heroOk && !!Element.prototype.animate;
-    let anim = Promise.resolve(), m = null;
+    let anim = Promise.resolve(), m = null, shown = false;
+    const showMap = () => { if (shown) return; shown = true; requestAnimationFrame(() => mv.classList.add('show')); };
     if (morph) {
-      /* Hero wird zur Karte: das Hero-Bild gleitet an die Position der Karten-Übersicht, dann übernimmt die echte Karte nahtlos */
-      const R0 = hbox.getBoundingClientRect(), R1 = api.homeRect();
-      m = document.createElement('img'); m.className = 'sm-morph'; m.alt = ''; m.src = LAND; m.decoding = 'sync';
-      m.style.width = R1.w + 'px'; m.style.height = R1.h + 'px';
-      document.body.appendChild(m);
-      const sc = R0.width / R1.w;
-      const a = m.animate([{ transform: 'translate3d(' + R0.left + 'px,' + R0.top + 'px,0) scale(' + sc + ')' }, { transform: 'translate3d(' + R1.x + 'px,' + R1.y + 'px,0) scale(1)' }],
-        { duration: 1250, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'forwards' });
-      anim = a.finished.catch(() => {});
-      body.classList.add('map-entering');
-    }
-    requestAnimationFrame(() => mv.classList.add('show'));
+      /* Hero wird zur Karte: Kachel samt Umland gleitet an die Position der Karten-Übersicht, dann übernimmt die echte Karte nahtlos */
+      anim = umPre().then(() => {
+        if (my !== opening) return;
+        const R0 = hbox.getBoundingClientRect(), R1 = api.homeRect();
+        m = document.createElement('div'); m.className = 'sm-morph';
+        m.style.width = R1.w + 'px'; m.style.height = R1.h + 'px';
+        const um = document.createElement('img'); um.alt = ''; um.src = 'img/umland2.svg'; um.decoding = 'sync';
+        um.style.cssText = 'position:absolute;left:-100%;top:-100%;width:300%;height:300%;max-width:none';
+        const ln = document.createElement('img'); ln.alt = ''; ln.src = LAND; ln.decoding = 'sync';
+        ln.style.cssText = 'position:absolute;left:0;top:0;width:100%;max-width:none';
+        m.appendChild(um); m.appendChild(ln);
+        document.body.appendChild(m);
+        const sc = R0.width / R1.w;
+        const a = m.animate([{ transform: 'translate3d(' + R0.left + 'px,' + R0.top + 'px,0) scale(' + sc + ')' }, { transform: 'translate3d(' + R1.x + 'px,' + R1.y + 'px,0) scale(1)' }],
+          { duration: 1250, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'forwards' });
+        body.classList.add('map-entering');
+        showMap();
+        return a.finished.catch(() => {});
+      });
+    } else showMap();
     const spin = setTimeout(() => { if (my === opening) loadEl.classList.add('on'); }, 1800);
     Promise.all([anim, Promise.race([Promise.all([api.ready, dayReady]), new Promise((r) => setTimeout(r, 12000))])]).then(() => {
       clearTimeout(spin);
