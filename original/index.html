@@ -2144,9 +2144,11 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   // Mittelpunkt eines Knotens in Landschaftskoordinaten (0–1)
   function nodeWorld(f) {
     const [x, y, w, h] = f.n.box;
-    if (f.scene === 'overview') return { nx: (x + w / 2) / SW, ny: (y + h / 2) / SH };
+    /* Der Button steht etwas über dem Bereich, den er beschreibt: der Zoom zielt deshalb ein Stück unterhalb des Buttons, damit der Bereich selbst in der Bildmitte liegt */
+    const DY = 95;
+    if (f.scene === 'overview') return { nx: (x + w / 2) / SW, ny: (y + h / 2 + DY) / SH };
     const c = byId[f.scene];
-    return { nx: (c.place.x + (x + w / 2) * c.place.k) / SW, ny: (c.place.y + (y + h / 2) * c.place.k) / SH };
+    return { nx: (c.place.x + (x + w / 2) * c.place.k) / SW, ny: (c.place.y + (y + h / 2 + DY) * c.place.k) / SH };
   }
   function focusNode(f, animate = true) {
     const { nx, ny } = nodeWorld(f);
