@@ -2055,14 +2055,17 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   const card = $('#card'), sheet = $('#sheet'), topEl = $('#top'), grab = $('#grab'), more = $('#more'), peekTitle = $('#peek-title'), fbody = $('#fbody');
   const title = (n) => (n.code ? n.code + ' ' : '') + n.name;
   const sceneOf = (id) => id === 'overview' ? { src: SCENE.src, w: SW, h: SH } : byId[id];
+  /* Bilder der Swissmem-Website (Kopfbilder der Industriesektoren, direkt von swissmem.ch geladen) */
+  const IMGS = {'umwelt': 'https://www.swissmem.ch/fileadmin/_processed_/d/7/csm_SIS_UWT_Header_6bf3215153.jpg', 'c-comm': 'https://www.swissmem.ch/fileadmin/_processed_/7/8/csm_FGR_SAS_Header_2bc3e7c7b9.jpg', 'mobil': 'https://www.swissmem.ch/fileadmin/_processed_/a/9/csm_SIS_AUT_Header_d3eb9a2ae0.jpg', 'montage': 'https://www.swissmem.ch/fileadmin/_processed_/2/8/csm_FGR_AFA_Header_bd7b1624a8.jpg', 'semi': 'https://www.swissmem.ch/fileadmin/_processed_/9/0/csm_SIS_Semiconductors_Teaser_477d4fb2b0.jpg', 'pho': 'https://www.swissmem.ch/fileadmin/_processed_/c/c/csm_FGR_PHO_Header_a74599a752.jpg', 'wfb': 'https://www.swissmem.ch/fileadmin/_processed_/5/4/csm_FGR_WFB_Header_2c210b3741.jpg', 'pwz': 'https://www.swissmem.ch/fileadmin/_processed_/3/2/csm_FGR_PWZ_Header_becd4e4089.jpg', 'wzm': 'https://www.swissmem.ch/fileadmin/_processed_/9/a/csm_FGR_WMZ_Header_fb6781869f.jpg', 'samg': 'https://www.swissmem.ch/fileadmin/_processed_/b/5/csm_FGR_SAMG_Header_b847fda05f.jpg', 'sst': 'https://www.swissmem.ch/fileadmin/_processed_/3/1/csm_FGR_GST_Header_6ddf57bcd2.jpg', 'att': 'https://www.swissmem.ch/fileadmin/_processed_/d/7/csm_FGR_ATT_Header_0f67aceeec.jpg', 'vma': 'https://www.swissmem.ch/fileadmin/_processed_/e/3/csm_FGR_VMA_Header_f024560ccd.jpg', 'ohp': 'https://www.swissmem.ch/fileadmin/_processed_/2/7/csm_FGR_OHP_Header_5e87b79c1e.jpg', 'pmp': 'https://www.swissmem.ch/fileadmin/_processed_/6/2/csm_FGR_PMP_Header_e502a94c76.jpg', 'ssig': 'https://www.swissmem.ch/fileadmin/_processed_/9/4/csm_FGR_RFT_Header_df8b9f0da0.jpg', 'asd': 'https://www.swissmem.ch/fileadmin/_processed_/a/e/csm_FGR_SWISSASD_Header_00f68f46c8.jpg'};
   function mediaFor(scene, n) {
     const m = document.createElement('div');
     m.className = 'media';
-    if (n.card.img) {
+    const src = n.card.img || IMGS[n.id];
+    if (src) {
       m.classList.add('nophoto'); m.setAttribute('role', 'img'); m.setAttribute('aria-label', n.name);
-      const im = new Image();
-      im.onload = () => { m.classList.remove('nophoto'); m.style.backgroundImage = 'url("' + n.card.img + '")'; m.style.backgroundSize = 'cover'; m.style.backgroundPosition = 'center'; };
-      im.src = n.card.img;
+      const im = new Image(); im.referrerPolicy = 'no-referrer'; im.alt = ''; im.decoding = 'async';
+      im.onload = () => { m.classList.remove('nophoto'); m.style.overflow = 'hidden'; im.style.cssText = 'display:block;width:100%;height:100%;object-fit:cover'; m.textContent = ''; m.appendChild(im); };
+      im.src = src;
       return m;
     }
     /* Noch kein Foto hinterlegt: neutraler Platzhalter statt Grafik-Ausschnitt. Foto setzen mit card.img = 'url' */
