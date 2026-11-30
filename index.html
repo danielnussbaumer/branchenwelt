@@ -2126,7 +2126,11 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   const smooth01 = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
   function measure() {
     const m = mobile();
+    /* Der Button «Entdecken» wird beim Aufklappen eingefahren (inline Höhe 0). Für die Peek-Höhe immer mit ausgefahrenem Button messen, sonst wird er beim Wechsel von Karte zu Karte abgeschnitten */
+    const mh = more.style.height, mm = more.style.marginTop;
+    more.style.height = ''; more.style.marginTop = '';
     sh.peekH = topEl.offsetHeight;
+    more.style.height = mh; more.style.marginTop = mm;
     const avail = VH - (m ? 72 : 48) - (m ? 12 : 24);
     sh.openH = Math.max(sh.peekH + 120, Math.min(m ? avail : 760, avail));
     sheet.style.height = sh.openH + 'px';
@@ -2234,6 +2238,13 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     else if (card.dataset.state === 'closing') setState('peek');
     springTo(sh.peekH, { zeta: 1, resp: .42, v: was ? sh.v : 0 });
     focusNode(focused);
+    /* Nachmessen, sobald Schrift und Umbruch stehen: stimmt die Peek-Höhe nicht, wird sie korrigiert */
+    clearTimeout(openCard._t);
+    openCard._t = setTimeout(() => {
+      if (card.dataset.state !== 'peek' || sh.raf) return;
+      const old = sh.peekH; measure();
+      if (sh.peekH !== old) { sh.h = sh.peekH; sh.target = sh.peekH; render(); }
+    }, 700);
   }
   function closeCard(restore = true, fromDismiss = false) {
     const had = focused;
