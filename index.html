@@ -658,7 +658,7 @@ body.night #mapview{background:#0b1633}
  </div></header>
 
 <section class="sm-hero" id="hero">
- <div class="sm-art" aria-hidden="true"><div class="sm-art-in" id="art"><div class="sm-box" id="herobox"><img id="heroum" alt="" decoding="async" src=""><img id="heroimg" alt="" decoding="async" src=""><img id="herowind" alt="" decoding="async" src=""></div></div></div>
+ <div class="sm-art" aria-hidden="true"><div class="sm-art-in" id="art"><div class="sm-box" id="herobox"><img id="heroum" alt="" decoding="async" src=""><img id="heroimg" alt="" decoding="async" src=""></div></div></div>
  <div class="sm-shade"></div>
  <div class="sm-copy" id="copy">
   <div class="sm-h1wrap"><div class="sm-crumb">Branchen</div>
@@ -2679,12 +2679,12 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   const UM = matchMedia('(max-width:700px)').matches ? 'umland2m.svg' : 'umland2.svg';
   const hbox = $('#herobox');
   let heroLoaded = false;
-  const hum = $('#heroum'), hwi = $('#herowind');
+  const hum = $('#heroum');
   function loadHero() {
     if (heroLoaded) return;
     heroLoaded = true;
-    himg.src = LAND; hum.src = 'img/' + UM; hwi.src = 'img/hero_wind.svg';
-    const done = () => { himg.classList.add('on'); hum.classList.add('on'); hwi.classList.add('on'); };
+    himg.src = LAND; hum.src = 'img/' + UM;
+    const done = () => { himg.classList.add('on'); hum.classList.add('on'); };
     Promise.all([himg, hum].map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()))).then(done);
   }
     if (document.readyState === 'complete') setTimeout(loadHero, 200); else addEventListener('load', () => setTimeout(loadHero, 200));
