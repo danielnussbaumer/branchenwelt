@@ -2297,8 +2297,9 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     L.cam = clamp({ s: s1, tx: px - (px - L.cam.tx) * r, ty: py - (py - L.cam.ty) * r });
     paint(mode); updateDetails(); assist(s1 > s0); afterManual();
   }
-  /* Zoomhilfe: Beginnt ein Bereich einzublenden, zoomt die Karte von selbst bis zu seinem Endpunkt (bzw. zurück zur Übersicht), damit nie eine halbtransparente Mischung stehen bleibt */
+  /* Zoomhilfe (deaktiviert): früher zog sie die Karte automatisch in einen Bereich hinein */
   function assist(zin) {
+    return;   /* keine automatische Zoomführung: die Karte bleibt genau dort, wo der Nutzer sie hinbewegt */
     if (busy || calib.on || focused || reduced) return;
     const part = lastBest.filter((c) => c.o > .02 && c.o < .98).sort((a, b) => b.o - a.o)[0];
     if (!part) return;
