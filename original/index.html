@@ -1914,16 +1914,34 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       b._r = v; b._t = ''; b.style.transform = '';
     });
   }
+  const camEase = (() => { const x1 = .65, y1 = 0, x2 = .25, y2 = 1; return (t) => { let a = 0, b = 1, m = .5; for (let i = 0; i < 22; i++) { m = (a + b) / 2; const x = 3 * (1 - m) * (1 - m) * m * x1 + 3 * (1 - m) * m * m * x2 + m * m * m; if (x < t) a = m; else b = m; } return 3 * (1 - m) * (1 - m) * m * y1 + 3 * (1 - m) * m * m * y2 + m * m * m; }; })();
+  function tweenCam(a, b) {
+    const t0 = performance.now(), D = DUR;
+    clearTimeout(settleT);
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / D), e = camEase(k);
+      const c = { s: a.s + (b.s - a.s) * e, tx: a.tx + (b.tx - a.tx) * e, ty: a.ty + (b.ty - a.ty) * e };
+      world._vc = c;
+      world.style.transform = 'translate3d(' + c.tx + 'px,' + c.ty + 'px,0) scale(' + c.s + ')';
+      if (k < 1) world._tw = requestAnimationFrame(step);
+      else { world._tw = 0; world._vc = b; settleT = setTimeout(crisp, 200); }
+    };
+    world._tw = requestAnimationFrame(step);
+  }
   function paint(animate = true) {
     sharpOff();
     pauseAnims(true);
     readable();
     if (!world._zm) { world._zm = true; world.classList.add('zooming'); }
     if (sky && !sky._mv) { sky._mv = true; sky.classList.add('moving'); }
-    const nm = animate === false, tr = animate === 'fast' && !reduced ? 'transform 140ms ease-out' : '';
+    const mt = animate === true && !reduced && mobile() && !!world._vc;   /* Mobile: Kamerafahrt per JS statt CSS-Transition (iOS behält nach einer CSS-Transition das niedrig aufgelöste Raster) */
+    const nm = animate === false, tr = mt ? 'none' : (animate === 'fast' && !reduced ? 'transform 140ms ease-out' : '');
     if (world._nm !== nm) { world._nm = nm; world.classList.toggle('nomove', nm); }
     if (world.style.transition !== tr) world.style.transition = tr;
     if (world.style.willChange !== 'transform') world.style.willChange = 'transform';
+    if (world._tw) { cancelAnimationFrame(world._tw); world._tw = 0; }
+    if (mt) { tweenCam(world._vc, { s: L.cam.s, tx: L.cam.tx, ty: L.cam.ty }); return; }
+    world._vc = { s: L.cam.s, tx: L.cam.tx, ty: L.cam.ty };
     world.style.transform = 'translate3d(' + L.cam.tx + 'px,' + L.cam.ty + 'px,0) scale(' + L.cam.s + ')';
     clearTimeout(settleT);
     settleT = setTimeout(crisp, animate === false ? 120 : (animate === 'fast' ? 260 : 1150));
@@ -1931,7 +1949,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   /* Nach der Bewegung neu rastern: ohne GPU-Layer wird die Grafik in der echten Zoomstufe scharf gezeichnet (iOS skaliert sonst ein Bitmap hoch) */
   let settleT = 0;
   function crisp() {
-    if (typeof drag !== 'undefined' && drag && drag.moved) { settleT = setTimeout(crisp, 200); return; }   /* nicht mitten im Ziehen neu rastern (verursacht Ruckler) */
+    if (world._tw || (typeof drag !== 'undefined' && drag && drag.moved)) { settleT = setTimeout(crisp, 200); return; }   /* nicht mitten im Ziehen neu rastern (verursacht Ruckler) */
     pauseAnims(false);
     world.classList.remove('zooming'); world._zm = false;
     if (sky) { sky.classList.remove('moving'); sky._mv = false; }
@@ -2403,6 +2421,9 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   /* Schlankes Neuzeichnen beim Verschieben: nur die Verschiebung setzen; Pillen, Details und Wolken folgen gedrosselt */
   function paintPan() {
     if (!animPaused) { paint(false); return; }
+    if (world._tw) { cancelAnimationFrame(world._tw); world._tw = 0; }
+    if (mt) { tweenCam(world._vc, { s: L.cam.s, tx: L.cam.tx, ty: L.cam.ty }); return; }
+    world._vc = { s: L.cam.s, tx: L.cam.tx, ty: L.cam.ty };
     world.style.transform = 'translate3d(' + L.cam.tx + 'px,' + L.cam.ty + 'px,0) scale(' + L.cam.s + ')';
     clearTimeout(settleT); settleT = setTimeout(crisp, 120);
   }
@@ -2413,7 +2434,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     paintPan();
     if (now - lastDet > 90) { lastDet = now; updateDetails(); }
   }
-  function stopMotion() { cancelAnimationFrame(zraf); cancelAnimationFrame(iraf); zraf = 0; iraf = 0; zt = null; }
+  function stopMotion() { if (world._tw) { cancelAnimationFrame(world._tw); world._tw = 0; if (world._vc) L.cam = clamp({ ...world._vc }); } cancelAnimationFrame(zraf); cancelAnimationFrame(iraf); zraf = 0; iraf = 0; zt = null; }
   function zstep() {
     zraf = 0;
     if (!zt || busy) { zt = null; return; }
