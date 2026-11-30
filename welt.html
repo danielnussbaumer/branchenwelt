@@ -160,7 +160,6 @@ body[data-card="open"] .hint,body[data-card="peek"] .hint,body[data-view]:not([d
 @media (prefers-reduced-motion:reduce){
   .hs.pulse::before{animation:none;display:none}
   .hs.pill{transition:none}
-  #stage .vig,.vig-m{display:none}   /* Test: Die Verlaufs-Ebene über der Karte könnte iOS zum niedrig aufgelösten Rastern der Welt zwingen */
   .lb{display:none}   /* animierte Ebenen (Pistenlichter) zwingen iOS, die ganze Welt als niedrig aufgelöste Ebene zu rastern → alles unscharf */
 }
 
@@ -1931,52 +1930,24 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       b._r = v; b._t = ''; b.style.transform = '';
     });
   }
-  /* Mobile: nur 2D-Transform, nie als GPU-Ebene hochstufen – iOS behält sonst das grobe Raster der alten Zoomstufe */
-  const camCss = (c) => mobile() ? 'translate(' + c.tx + 'px,' + c.ty + 'px) scale(' + c.s + ')' : 'translate3d(' + c.tx + 'px,' + c.ty + 'px,0) scale(' + c.s + ')';
-  const camEase = (() => { const x1 = .65, y1 = 0, x2 = .25, y2 = 1; return (t) => { let a = 0, b = 1, m = .5; for (let i = 0; i < 22; i++) { m = (a + b) / 2; const x = 3 * (1 - m) * (1 - m) * m * x1 + 3 * (1 - m) * m * m * x2 + m * m * m; if (x < t) a = m; else b = m; } return 3 * (1 - m) * (1 - m) * m * y1 + 3 * (1 - m) * m * m * y2 + m * m * m; }; })();
-  function tweenCam(a, b) {
-    const t0 = performance.now(), D = DUR;
-    clearTimeout(settleT);
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / D), e = camEase(k);
-      const c = { s: a.s + (b.s - a.s) * e, tx: a.tx + (b.tx - a.tx) * e, ty: a.ty + (b.ty - a.ty) * e };
-      world._vc = c;
-      world.style.transform = camCss(c);
-      if (k < 1) world._tw = requestAnimationFrame(step);
-      else { world._tw = 0; world._vc = b; settleT = setTimeout(crisp, 200); }
-    };
-    world._tw = requestAnimationFrame(step);
-  }
-  /* Mobile: Das riesige Umland-Bild nur zeichnen, wenn der Ausschnitt über die Kachel hinausreicht (spart Grafikspeicher; iOS rastert sonst alles grob) */
-  function cullUmland() {
-    if (!mobile() || !L.w0) { if (umland.style.visibility) umland.style.visibility = ''; return; }
-    const c = L.cam, k = SW / (L.w0 * c.s), x0 = -c.tx * k, y0 = -c.ty * k, x1 = x0 + VW * k, y1 = y0 + VH * k;
-    const v = (x0 > 0 && y0 > 0 && x1 < SW && y1 < SH) ? 'hidden' : '';
-    if (umland.style.visibility !== v) umland.style.visibility = v;
-  }
   function paint(animate = true) {
-    cullUmland();
     sharpOff();
     pauseAnims(true);
     readable();
     if (!world._zm) { world._zm = true; world.classList.add('zooming'); }
     if (sky && !sky._mv) { sky._mv = true; sky.classList.add('moving'); }
-    const mt = animate === true && !reduced && mobile() && !!world._vc;   /* Mobile: Kamerafahrt per JS statt CSS-Transition (iOS behält nach einer CSS-Transition das niedrig aufgelöste Raster) */
-    const nm = animate === false, tr = mt ? 'none' : (animate === 'fast' && !reduced ? 'transform 140ms ease-out' : '');
+    const nm = animate === false, tr = animate === 'fast' && !reduced ? 'transform 140ms ease-out' : '';
     if (world._nm !== nm) { world._nm = nm; world.classList.toggle('nomove', nm); }
     if (world.style.transition !== tr) world.style.transition = tr;
-    if (!mobile() && world.style.willChange !== 'transform') world.style.willChange = 'transform';
-    if (world._tw) { cancelAnimationFrame(world._tw); world._tw = 0; }
-    if (mt) { tweenCam(world._vc, { s: L.cam.s, tx: L.cam.tx, ty: L.cam.ty }); return; }
-    world._vc = { s: L.cam.s, tx: L.cam.tx, ty: L.cam.ty };
-    world.style.transform = camCss(L.cam);
+    if (world.style.willChange !== 'transform') world.style.willChange = 'transform';
+    world.style.transform = 'translate3d(' + L.cam.tx + 'px,' + L.cam.ty + 'px,0) scale(' + L.cam.s + ')';
     clearTimeout(settleT);
     settleT = setTimeout(crisp, animate === false ? 120 : (animate === 'fast' ? 260 : 1150));
   }
   /* Nach der Bewegung neu rastern: ohne GPU-Layer wird die Grafik in der echten Zoomstufe scharf gezeichnet (iOS skaliert sonst ein Bitmap hoch) */
   let settleT = 0;
   function crisp() {
-    if (world._tw || (typeof drag !== 'undefined' && drag && drag.moved)) { settleT = setTimeout(crisp, 200); return; }   /* nicht mitten im Ziehen neu rastern (verursacht Ruckler) */
+    if (typeof drag !== 'undefined' && drag && drag.moved) { settleT = setTimeout(crisp, 200); return; }   /* nicht mitten im Ziehen neu rastern (verursacht Ruckler) */
     pauseAnims(false);
     world.classList.remove('zooming'); world._zm = false;
     if (sky) { sky.classList.remove('moving'); sky._mv = false; }
@@ -2161,7 +2132,6 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     if (!/^#karte(-|$)/.test(location.hash)) return;
     const id = location.hash.replace(/^#karte-?/, '');
     if (byId[id]) loadDetails();
-    /* Mobile Direktaufruf (z. B. Aktualisieren in einer Zoomstufe): erst in der Übersicht starten und dann hineinfahren – iOS zeichnet die grossen Bilder sonst nicht */
     if (first === true && byId[id] && mobile()) { show(''); setTimeout(() => { if (location.hash === '#karte' || location.hash === '#karte-' + id) show(id); }, 900); return; }
     show(byId[id] ? id : '');
   }
@@ -2448,9 +2418,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   /* Schlankes Neuzeichnen beim Verschieben: nur die Verschiebung setzen; Pillen, Details und Wolken folgen gedrosselt */
   function paintPan() {
     if (!animPaused) { paint(false); return; }
-    if (world._tw) { cancelAnimationFrame(world._tw); world._tw = 0; }
-    world._vc = { s: L.cam.s, tx: L.cam.tx, ty: L.cam.ty };
-    world.style.transform = camCss(L.cam);
+    world.style.transform = 'translate3d(' + L.cam.tx + 'px,' + L.cam.ty + 'px,0) scale(' + L.cam.s + ')';
     clearTimeout(settleT); settleT = setTimeout(crisp, 120);
   }
   function dragFrame(now) {
@@ -2460,7 +2428,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     paintPan();
     if (now - lastDet > 90) { lastDet = now; updateDetails(); }
   }
-  function stopMotion() { if (world._tw) { cancelAnimationFrame(world._tw); world._tw = 0; if (world._vc) L.cam = clamp({ ...world._vc }); } cancelAnimationFrame(zraf); cancelAnimationFrame(iraf); zraf = 0; iraf = 0; zt = null; }
+  function stopMotion() { cancelAnimationFrame(zraf); cancelAnimationFrame(iraf); zraf = 0; iraf = 0; zt = null; }
   function zstep() {
     zraf = 0;
     if (!zt || busy) { zt = null; return; }
