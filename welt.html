@@ -1554,12 +1554,18 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     const bx = [1030, 790, 420, 215];
     const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     e.setAttribute('viewBox', bx.join(' ')); e.setAttribute('aria-hidden', 'true'); e.setAttribute('class', 'mv');
+    e.style.willChange = 'transform';
     e.style.left = (bx[0] / 2880 * 100) + '%'; e.style.top = (bx[1] / 1800 * 100) + '%';
     e.style.width = (bx[2] / 2880 * 100) + '%'; e.style.height = (bx[3] / 1800 * 100) + '%';
     let h = '<defs><radialGradient id="lgr"><stop offset="0" stop-color="#ff5a48"/><stop offset="1" stop-color="#ff5a48" stop-opacity="0"/></radialGradient><radialGradient id="lgy"><stop offset="0" stop-color="#ffe94d"/><stop offset="1" stop-color="#ffe94d" stop-opacity="0"/></radialGradient></defs>';
-    const add = (L, fill, r, dy, dur) => L.forEach((p, i) => {
-      h += '<circle cx="' + p[0] + '" cy="' + (p[1] + dy) + '" r="' + r + '" fill="url(#' + fill + ')" opacity="0"><animate attributeName="opacity" values="0;.55;0;0" keyTimes="0;.18;.5;1" dur="' + (dur + (i % 3) * .35).toFixed(2) + 's" begin="-' + ((i * 0.47) % dur).toFixed(2) + 's" repeatCount="indefinite"/></circle>';
-    });
+    /* Lampen in 3 Phasengruppen: pro Gruppe eine einzige gestufte Animation (wenige Neuzeichnungen statt 44 stetiger) */
+    const add = (L, fill, r, dy, dur) => {
+      const G = [[], [], []];
+      L.forEach((p, i) => G[i % 3].push('<circle cx="' + p[0] + '" cy="' + (p[1] + dy) + '" r="' + r + '" fill="url(#' + fill + ')"/>'));
+      G.forEach((g, k) => {
+        h += '<g opacity="0">' + g.join('') + '<animate attributeName="opacity" calcMode="discrete" values="0;.55;.3;0;0;0;0" dur="' + (dur + k * .23).toFixed(2) + 's" begin="-' + (k * dur / 3 + k * .31).toFixed(2) + 's" repeatCount="indefinite"/></g>';
+      });
+    };
     add(RED, 'lgr', 2.4, -.3, 2.6); add(YEL, 'lgy', 1.8, -.4, 3.4);
     e.innerHTML = h;
     world.appendChild(e);
