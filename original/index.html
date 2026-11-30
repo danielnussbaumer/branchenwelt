@@ -2771,7 +2771,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     Promise.all([Promise.race([anim, new Promise((r) => setTimeout(r, 2600))]), Promise.race([Promise.all([api.ready, dayReady]), new Promise((r) => setTimeout(r, direct ? 2500 : 6000))])]).then(() => {
       clearTimeout(spin);
       if (window.__dbg) window.__dbg('openMap then my=' + my + ' opening=' + opening + ' show=' + mv.classList.contains('show'));
-      if (my !== opening || !shown) { if (m) m.remove(); return; }
+      if (my !== opening) { if (m) m.remove(); return; }
       loadEl.classList.remove('on');
       api.reset();
       mv.classList.add('show');
