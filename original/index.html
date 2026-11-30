@@ -1741,7 +1741,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     if (!L.w0) return;
     document.querySelectorAll('.pin').forEach((e) => {
       const sc = e.dataset.scene, k = sc === 'overview' ? 1 : byId[sc].place.k;
-      e.style.transform = 'scale(' + (L.w0 / SW * k) + ')';
+      e.style.transform = 'scale(' + (L.w0 / SW * k * ((e.parentNode && e.parentNode._f) || 1)) + ')';
     });
   }
   function el_fallback(b, n, w, h) {
@@ -1883,8 +1883,16 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       const k = byId[b.dataset.scene].place.k, fs = +b.dataset.fs || 19.7;
       const px = fs * k * L.w0 / SW * L.cam.s;
       const f = mob ? Math.min(2.8, Math.max(1, 10 / px)) : Math.min(1.7, Math.max(1, 12 / px));
-      const v = f > 1.02 ? 'scale(' + f.toFixed(2) + ')' : '';
-      if (b._f !== v) { b._f = v; b.style.transform = v; }
+      const v = f > 1.02 ? +f.toFixed(2) : 1;
+      if (b._f !== v) {
+        b._f = v;
+        /* echte Grösse statt CSS-scale: Safari rastert skalierte Pills sonst unscharf */
+        const g = b._g || (b._g = { l: parseFloat(b.style.left), t: parseFloat(b.style.top), w: parseFloat(b.style.width), h: parseFloat(b.style.height) });
+        b.style.width = (g.w * v) + '%'; b.style.height = (g.h * v) + '%';
+        b.style.left = (g.l - g.w * (v - 1) / 2) + '%'; b.style.top = (g.t - g.h * (v - 1) / 2) + '%';
+        const pn = b.querySelector('.pin');
+        if (pn) { const sc = b.dataset.scene, kk = sc === 'overview' ? 1 : byId[sc].place.k; pn.style.transform = 'scale(' + (L.w0 / SW * kk * v) + ')'; }
+      }
     });
   }
   /* Während der Bewegung laufen die SMIL-Animationen (Rotoren, Schiff, Bus) nicht, damit das Zoomen flüssig bleibt */
