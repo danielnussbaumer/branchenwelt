@@ -1940,7 +1940,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     world.style.transition = t;
     pillsReal();
     /* iOS: Die Vektorbilder bleiben sonst im Raster der alten Zoomstufe (verpixelt) – einmal unsichtbar schalten erzwingt ein Neuzeichnen in der echten Auflösung */
-    if (mobile()) {
+    if (mobile() && !(typeof pts !== 'undefined' && pts.size)) {
       const ims = [...world.querySelectorAll(':scope > img, .detail.open > img')];
       const o = ims.map((m) => m.style.display);
       ims.forEach((m) => { m.style.display = 'none'; });
@@ -2465,6 +2465,10 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     else if (e.type === 'pointerup' && !e.target.closest('.hs') && focused) closeCard();
   };
   stage.addEventListener('pointerup', endDrag);
+  /* Abgebrochene Touch-Eingaben (iOS) sauber beenden, sonst bleiben "Geister-Finger" und Pan/Pinch sind blockiert */
+  stage.addEventListener('pointercancel', endDrag);
+  const touchReset = (e) => { if (e.touches && e.touches.length === 0 && (pts.size || pinch || drag)) { pts.clear(); pinch = null; if (drag) { drag = null; stage.classList.remove('dragging'); } if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = 0; } } };
+  stage.addEventListener('touchend', touchReset, { passive: true }); stage.addEventListener('touchcancel', touchReset, { passive: true });
 
   /* Doppelklick / Doppeltippen: zoomt weich zur angeklickten Stelle (nicht auf Buttons und Karten) */
   (function () {
