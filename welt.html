@@ -2510,7 +2510,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   const mq = matchMedia('(max-width:860px)'), hbox = $('#herobox');
   let heroLoaded = false;
   function loadHero() {
-    const src = mq.matches ? 'img/hero_m.svg' : 'img/hero_d.svg';
+    const src = mq.matches ? 'img/hero_w_m.svg' : 'img/hero_w_d.svg';
     if (heroLoaded && himg.getAttribute('src') === src) return;
     heroLoaded = true;
     himg.src = src;
