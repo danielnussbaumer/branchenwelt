@@ -2438,6 +2438,28 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     else if (e.type === 'pointerup' && !e.target.closest('.hs') && focused) closeCard();
   };
   stage.addEventListener('pointerup', endDrag);
+
+  /* Doppelklick / Doppeltippen: zoomt weich zur angeklickten Stelle (nicht auf Buttons und Karten) */
+  (function () {
+    let dn = null, last = null;
+    const skip = (t) => t.closest && t.closest('button,a,input,.chips,.card,#card,.hs,#night,[role="button"]');
+    stage.addEventListener('pointerdown', (e) => { dn = skip(e.target) ? null : { x: e.clientX, y: e.clientY, id: e.pointerId }; });
+    stage.addEventListener('pointerup', (e) => {
+      if (!dn || dn.id !== e.pointerId || Math.hypot(e.clientX - dn.x, e.clientY - dn.y) > 8 || busy) { dn = null; return; }
+      dn = null;
+      const now = performance.now();
+      if (last && now - last.t < 340 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 30) {
+        last = null;
+        const base = zt ? zt.s : L.cam.s, s = Math.min(MAX_ZOOM, base * 2.2);
+        if (s <= base + .01) return;
+        cancelAnimationFrame(iraf); iraf = 0;
+        if (reduced) { zoomAt(e.clientX, e.clientY, s / L.cam.s, 'fast'); return; }
+        zt = { s, px: e.clientX, py: e.clientY };
+        if (!zraf) zraf = requestAnimationFrame(zstep);
+      } else last = { t: now, x: e.clientX, y: e.clientY };
+    });
+  })();
+
   stage.addEventListener('pointercancel', endDrag);
 
   /* ---------- Tastatur und Kalibrierung ---------- */
