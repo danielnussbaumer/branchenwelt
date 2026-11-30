@@ -1504,9 +1504,8 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     st.width = (bx[2] / 2880 * 100) + '%'; st.height = (bx[3] / 1800 * 100) + '%';
     const T = 38;
     const an = reduced ? '' :
-      '<animateTransform attributeName="transform" type="translate" begin="2s" dur="' + T + 's" fill="freeze" calcMode="spline" keyTimes="0;.03;1" values="-140 -78;-140 -78;0 0" keySplines="0 0 1 1;.25 .45 .35 1"/>' +
-      '<animate attributeName="opacity" begin="2s" dur="' + T + 's" fill="freeze" keyTimes="0;.03;1" values="0;1;1"/>';
-    e.innerHTML = '<style>' + SHIP.css + '</style><g' + (reduced ? '' : ' opacity="0" transform="translate(-140 -78)"') + '>' + SHIP.svg + an + '</g>';
+      '<animateTransform attributeName="transform" type="translate" begin="2s" dur="' + T + 's" fill="freeze" calcMode="spline" keyTimes="0;.03;1" values="-140 -78;-140 -78;0 0" keySplines="0 0 1 1;.25 .45 .35 1"/>';
+    e.innerHTML = '<style>' + SHIP.css + '</style><g' + (reduced ? '' : ' transform="translate(-140 -78)"') + '>' + SHIP.svg + an + '</g>';
     world.appendChild(e);
   })();
 
@@ -1535,12 +1534,11 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     const kt = kf.map((q) => (q[0] / D).toFixed(4)).join(';');
     const rep = 'begin="' + t0 + 's" dur="' + D + 's" fill="freeze" calcMode="spline" keyTimes="' + kt + '" keySplines="' + sp.slice(0, kf.length - 1).join(';') + '"';
     const an = reduced ? '' :
-      '<animateTransform attributeName="transform" type="translate" ' + rep + ' values="' + kf.map((q) => q[1][0] + ' ' + q[1][1]).join(';') + '"/>' +
-      '<animate attributeName="opacity" ' + rep.replace(/keySplines="[^"]*"/, 'keySplines="' + sp.slice(0, kf.length - 1).map(() => LIN).join(';') + '"') + ' values="' + kf.map((q) => q[2]).join(';') + '"/>';
+      '<animateTransform attributeName="transform" type="translate" ' + rep + ' values="' + kf.map((q) => q[1][0] + ' ' + q[1][1]).join(';') + '"/>';
     const rp = reduced ? rest : kf[0][1];
     /* Der Bus fährt hinter dem Hochhaus an der Strasse durch: Silhouette des Gebäudes wird ausgespart */
     const CLIP = { bus: 'M1000 700H2000V1300H1000Z M1660 1005L1682 991.4L1704 1004.4L1704 1044L1682 1056.4L1660 1045Z' }[k];
-    const body = '<g' + (reduced ? '' : ' opacity="0"') + ' transform="translate(' + rp[0] + ' ' + rp[1] + ')">' + VEH[k] + an + '</g>';
+    const body = '<g transform="translate(' + rp[0] + ' ' + rp[1] + ')">' + VEH[k] + an + '</g>';
     e.innerHTML = VEH.defs + (CLIP ? '<clipPath id="clip_' + k + '" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="' + CLIP + '"/></clipPath><g clip-path="url(#clip_' + k + ')">' + body + '</g>' : body);
     world.appendChild(e);
   });
@@ -1582,9 +1580,8 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     st.left = (x0 / 2880 * 100) + '%'; st.top = (y0 / 1800 * 100) + '%';
     st.width = (w / 2880 * 100) + '%'; st.height = (h / 1800 * 100) + '%';
     const an = reduced ? '' :
-      '<animateTransform attributeName="transform" type="translate" begin="' + t0 + 's" dur="' + T + 's" fill="freeze" calcMode="spline" keyTimes="0;' + kt + ';1" values="' + A.join(' ') + ';' + D.join(' ') + ';' + E.join(' ') + '" keySplines="0 0 1 1;.15 .5 .45 1"/>' +
-      '<animate attributeName="opacity" begin="' + t0 + 's" dur="' + T + 's" fill="freeze" keyTimes="0;.04;1" values="0;1;1"/>';
-    e.innerHTML = VEH.defs + '<g transform="translate(' + (reduced ? E : A).join(' ') + ')"' + (reduced ? '' : ' opacity="0"') + '>' + VEH.plane + an + '</g>';
+      '<animateTransform attributeName="transform" type="translate" begin="' + t0 + 's" dur="' + T + 's" fill="freeze" calcMode="spline" keyTimes="0;' + kt + ';1" values="' + A.join(' ') + ';' + D.join(' ') + ';' + E.join(' ') + '" keySplines="0 0 1 1;.15 .5 .45 1"/>';
+    e.innerHTML = VEH.defs + '<g transform="translate(' + (reduced ? E : A).join(' ') + ')">' + VEH.plane + an + '</g>';
     world.appendChild(e);
   })();
 
