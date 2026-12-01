@@ -1621,7 +1621,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       if (!r.width) return;
       const ppu = r.width / b[2], m = 40, vw = window.innerWidth, vh = window.innerHeight;
       const px = Math.min((vw - r.x + m) / DIR[0], (r.bottom + m) / -DIR[1]);
-      const U = Math.min(4000, px / ppu * 1.05 + 60);
+      const U = Math.min(4000, Math.max(900, px / ppu * 1.05 + 60));   /* nie negativ: war das Flugzeug beim Start ausserhalb des Bildes, flog es sonst rückwärts */
       const end = [P1[0] + DIR[0] * U, P1[1] + DIR[1] * U];
       g.setAttribute('transform', '');
       const T = (p, sc) => 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px) scale(' + sc + ')';
