@@ -54,6 +54,7 @@ button{font:inherit;color:inherit}
 .pin{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;display:block}
 .ptx{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none}
 .ptx text{fill:#fff;font-family:var(--font);font-weight:500}
+.hs.pill.gip{background:none;border-radius:50%}.hs.gip .pin svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 4px rgba(10,30,60,.35))}
 .hs .pi{position:absolute;pointer-events:none;overflow:hidden;display:block}
 .ctitle{display:none}
 .ctitle .ptx{overflow:visible}
@@ -1306,6 +1307,9 @@ const ph = (name) => ({
   cta:CTA_DEFAULT
 });
 
+const GIP_KIND = 'Grossinfrastrukturprojekt';
+const gip = (id, name, cx, cy, card) => ({ id, gip:true, name, box:[cx - 60, cy - 60, 120, 120], card:Object.assign({ kind:GIP_KIND, cta:CTA_DEFAULT }, card) });
+const GIP_ICON = '<svg viewBox="0 0 31 31" aria-hidden="true"><path d="M10.0749 2.54035L2.53989 10.0753C-0.170216 12.7855 -0.170215 17.1794 2.53989 19.8895L10.0749 27.4245C12.785 30.1346 17.1789 30.1346 19.889 27.4245L27.424 19.8895C30.1341 17.1794 30.1341 12.7855 27.424 10.0754L19.889 2.54035C17.1789 -0.169752 12.785 -0.169754 10.0749 2.54035Z" fill="#0072BA"/><path d="M15.109 10.3008H15.0297C12.4434 10.3008 10.3467 12.3974 10.3467 14.9838C10.3467 17.5701 12.4434 19.6668 15.0297 19.6668H15.109C17.6954 19.6668 19.792 17.5701 19.792 14.9838C19.792 12.3974 17.6954 10.3008 15.109 10.3008Z" fill="#0072BA"/><path d="M16.0908 19.6602H13.9951V16.3164H16.0908V19.6602Z" fill="#fff"/><path d="M13.6904 16.0449H10.3457V13.9473H13.6904V16.0449Z" fill="#fff"/><path d="M19.7148 13.9473V16.0449H16.3672V13.9473H19.7148Z" fill="#fff"/><path d="M16.0908 13.6446H13.9951V10.3008H16.0908V13.6446Z" fill="#fff"/></svg>';
 /* Klickbare Elemente. go: fährt in einen Cluster · card: öffnet die Karte · rot: Drehung in Grad.
    Elemente der Landschaft stehen unter "overview", die der Detailbilder unter der Cluster-ID. */
 const NODES = {
@@ -1324,7 +1328,17 @@ const NODES = {
   ],
   enabling: [
     { id:'semi', code:'SEMI', name:'Semiconductors', box:[1011,422,296,99],  card:ph('Semiconductors') },
-    { id:'pho',  code:'PHO',  name:'Photonics',      box:[1868,770,250,100], card:ph('Photonics') }
+    { id:'pho',  code:'PHO',  name:'Photonics',      box:[1868,770,250,100], card:ph('Photonics') },
+    gip('gip-en1', 'Halbleiter-Fabrik', 1520, 460, {
+      heading:'Chips für die Industrie von morgen',
+      text:['Beispielprojekt: Eine neue Fertigung für Halbleiter mit Reinräumen, Bestückungs- und Prüfanlagen schafft Kapazitäten für Mikroelektronik. Schweizer Zulieferer liefern Reinraumtechnik, Messsysteme und Spezialanlagen.'],
+      sub:'Mikroelektronik als Basistechnologie für alle Sektoren.',
+      text2:['Solche Fabriken benötigen Spitzentechnologie auf kleinstem Raum.'] }),
+    gip('gip-en2', 'Photonik-Forschungszentrum', 2260, 900, {
+      heading:'Licht als Werkzeug',
+      text:['Beispielprojekt: Ein Forschungs- und Entwicklungszentrum für Photonik bringt Lasertechnik, Optik und Sensorik unter einem Dach zusammen. Hochschulen und Industrie entwickeln hier gemeinsam neue Anwendungen.'],
+      sub:'Photonik verbindet Forschung und industrielle Anwendung.',
+      text2:['Von der Medizintechnik bis zur Fertigung eröffnet sie neue Möglichkeiten.'] })
   ],
   fertigung: [
     { id:'wfb',  code:'WFB',  name:'Werkzeug- und Formenbau',            box:[1108,324,400,100], card:ph('Werkzeug- und Formenbau') },
@@ -1333,7 +1347,17 @@ const NODES = {
     { id:'samg', code:'SAMG', name:'Swiss Additive Manufacturing Group', box:[1504,869,470,101], card:ph('Swiss Additive Manufacturing Group') },
     { id:'sst',  code:'SST',  name:'Schweiss- und Schneidetechnik',      box:[965,1105,439,100], card:ph('Schweiss- und Schneidetechnik') },
     { id:'fz',   name:'Zulieferer und Dienstleister', box:[489.3,1276.4,280.4,56.3], card:ph('Zulieferer und Dienstleister') },
-    { id:'fe',   go:'enabling', name:'Enabling Technologies', box:[492.5,1364.2,247.9,56.7] }
+    { id:'fe',   go:'enabling', name:'Enabling Technologies', box:[492.5,1364.2,247.9,56.7] },
+    gip('gip-fe1', 'Gigafactory für Batteriezellen', 940, 560, {
+      heading:'Produktion im industriellen Massstab',
+      text:['Beispielprojekt: Eine Grossfabrik für Batteriezellen verbindet Hochleistungs-Fertigungsanlagen, Reinraumtechnik und eine eigene Energieversorgung auf dem Dach. Schweizer Maschinen- und Werkzeugbauer liefern Präzisionswerkzeuge, Anlagen und Automatisierung für die gesamte Linie.'],
+      sub:'Vom Werkzeug bis zur schlüsselfertigen Linie.',
+      text2:['Solche Projekte binden über Jahre hinweg Zulieferer entlang der ganzen Wertschöpfungskette ein.'] }),
+    gip('gip-fe2', 'Schwermaschinen-Werk', 2460, 760, {
+      heading:'Grosse Bauteile, höchste Präzision',
+      text:['Beispielprojekt: In einem neuen Werk für Grossbauteile entstehen Turbinen-, Antriebs- und Anlagenkomponenten. Werkzeugmaschinen mit grossem Arbeitsraum, Schweiss- und Schneidtechnik sowie additive Verfahren arbeiten dabei eng zusammen.'],
+      sub:'Fertigungstechnik für Energie, Verkehr und Industrie.',
+      text2:['Das Projekt zeigt, wie Schweizer Know-how in Grossanlagen weltweit zum Einsatz kommt.'] })
   ],
   prozess: [
     { id:'att',  code:'ATT', name:'Antriebstechnik', box:[1337,446,296,100], card:ph('Antriebstechnik') },
@@ -1353,13 +1377,33 @@ const NODES = {
     { id:'ohp',  code:'OHP', name:'Fluidtechnik',   box:[2329,808,295,100], card:ph('Fluidtechnik') },
     { id:'pmp',  code:'PMP', name:'Pumpentechnik',  box:[1134,1164,295,99], card:ph('Pumpentechnik') },
     { id:'pz',   name:'Zulieferer und Dienstleister', box:[606.3,1310.4,280.4,56.3], card:ph('Zulieferer und Dienstleister') },
-    { id:'pe',   go:'enabling', name:'Enabling Technologies', box:[609.8,1397.5,247.5,57] }
+    { id:'pe',   go:'enabling', name:'Enabling Technologies', box:[609.8,1397.5,247.5,57] },
+    gip('gip-pr1', 'Wasseraufbereitungsanlage', 1040, 450, {
+      heading:'Sauberes Wasser für eine ganze Region',
+      text:['Beispielprojekt: Eine neue Anlage zur Wasseraufbereitung reinigt und verteilt Trinkwasser für ein grosses Einzugsgebiet. Pumpen, Filtermodule, Antriebe und Leittechnik stammen von Herstellern der Prozess- und Verfahrenstechnik.'],
+      sub:'Versorgungssicherheit durch zuverlässige Verfahrenstechnik.',
+      text2:['Energieeffiziente Pumpen und intelligente Steuerungen senken Betriebskosten und Ressourcenverbrauch.'] }),
+    gip('gip-pr2', 'Hafen- und Schleusenanlage', 1970, 470, {
+      heading:'Güterumschlag auf Wasser und Schiene',
+      text:['Beispielprojekt: Der Ausbau eines Binnenhafens mit Schleuse und Containerkran erhöht den Güterumschlag und entlastet die Strasse. Hydraulik, Antriebstechnik und Fluidtechnik sorgen für den sicheren und effizienten Betrieb.'],
+      sub:'Antriebe und Fluidtechnik für Schleusen und Krananlagen.',
+      text2:['Die Anlagen sind auf Jahrzehnte ausgelegt und werden laufend modernisiert.'] })
   ],
   sicherheit: [
     { id:'ssig', code:'SSIG', name:'Swiss Space Industries Group',                  box:[1614,756,443,101],  card:ph('Swiss Space Industries Group') },
     { id:'asd',  code:'ASD',  name:'Swiss ASD (Aeronautics, Security and Defence)', box:[953,1429,457,101],  card:ph('Swiss ASD') },
     { id:'sz',   name:'Zulieferer und Dienstleister', box:[495,1824,280,57], card:ph('Zulieferer und Dienstleister') },
-    { id:'se',   go:'enabling', name:'Enabling Technologies', box:[497.5,1912,248,57] }
+    { id:'se',   go:'enabling', name:'Enabling Technologies', box:[497.5,1912,248,57] },
+    gip('gip-sa1', 'Startanlage für Trägerraketen', 2280, 940, {
+      heading:'Der Zugang zum Weltraum',
+      text:['Beispielprojekt: Eine Startanlage mit Montageturm und Startrampe für Trägerraketen ist eine der anspruchsvollsten Infrastrukturen überhaupt. Schweizer Unternehmen liefern unter anderem Verkleidungen, Elektronik, Präzisionsteile und Bodensysteme.'],
+      sub:'Höchste Anforderungen an Zuverlässigkeit und Qualität.',
+      text2:['Die Raumfahrt ist ein wichtiger Technologietreiber für viele andere Industriesektoren.'] }),
+    gip('gip-sa2', 'Flugsicherungs- und Rechenzentrum', 800, 980, {
+      heading:'Sicherer Luftraum, sichere Daten',
+      text:['Beispielprojekt: Ein neues Kontrollzentrum bündelt Flugsicherung, Radar und redundante Rechenzentren an einem Standort. Sensorik, Kommunikations- und Sicherheitstechnik sorgen dafür, dass der Betrieb rund um die Uhr gewährleistet ist.'],
+      sub:'Sicherheitstechnik für kritische Infrastruktur.',
+      text2:['Ausfallsicherheit und Cybersicherheit sind hier von Beginn an Teil der Planung.'] })
   ]
 };
 
@@ -1766,6 +1810,16 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     b.className = 'hs' + (n.go && scene === 'overview' ? ' pulse' : '');
     b.dataset.node = n.id; b.dataset.scene = scene;
     b.setAttribute('aria-label', n.go ? n.name + ' – hineinzoomen' : n.name + ' – Details öffnen');
+    if (n.gip) {
+      b.classList.add('pill', 'gip'); b.dataset.fs = 19.7;
+      const [gx, gy, gw, gh] = n.box;
+      b.style.left = (gx / W * 100) + '%'; b.style.top = (gy / H * 100) + '%';
+      b.style.width = (gw / W * 100) + '%'; b.style.height = (gh / H * 100) + '%';
+      b.setAttribute('aria-label', n.name + ' – ' + GIP_KIND + ', Details öffnen');
+      const pin = makePin(scene, gw, gh); pin.innerHTML = GIP_ICON; b.appendChild(pin);
+      b.addEventListener('click', () => onNode(scene, n));
+      return b;
+    }
     const baked = scene === 'commercial';           // Commercial hat noch ein Bild mit eingebauten Buttons
     const p = baked ? null : pillFor(scene, n);
     if (!baked) b.classList.add('pill');
@@ -2213,6 +2267,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     fbody.textContent = '';
     const add = (tag, text, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; fbody.appendChild(e); return e; };
     if (c.placeholder) add('span', 'Platzhaltertext', 'ph');
+    if (c.kind) add('span', c.kind, 'ph');
     if (c.heading) add('h3', c.heading);
     (c.text || []).forEach((t) => add('p', t));
     fbody.appendChild(mediaFor(scene, n));
