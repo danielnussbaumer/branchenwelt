@@ -58,7 +58,12 @@ body.night #stage .vig,body.night .vig-m{background:radial-gradient(ellipse 78% 
 .pin{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;display:block}
 .ptx{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none}
 .ptx text{fill:#fff;font-family:var(--font);font-weight:500}
-.hs.pill.gip{background:none;border-radius:50%}.hs.gip .pin svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 4px rgba(10,30,60,.35))}
+.world>.hs.gip{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility 0s .4s}
+.world.zin>.hs.gip{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .4s ease}
+.world.zin.fading>.hs.gip,body[data-card="open"] .world.zin>.hs.gip,body[data-card="peek"] .world.zin>.hs.gip{visibility:hidden;pointer-events:none}
+.gtip{position:fixed;left:0;top:0;z-index:12;pointer-events:none;padding:.45rem .7rem;border-radius:10px;background:#fff;color:#151515;font:500 12px/1.3 var(--font);box-shadow:0 4px 18px rgba(10,30,60,.25);opacity:0;transition:opacity .15s;white-space:nowrap;transform:translate(-50%,-100%)}
+.gtip.on{opacity:1}.gtip b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--blue)}
+.hs.pill.gip{background:none;border-radius:50%}.hs.gip .pin svg{display:block;width:100%;height:100%;overflow:visible;}
 .hs .pi{position:absolute;pointer-events:none;overflow:hidden;display:block}
 .ctitle{display:none}
 .ctitle .ptx{overflow:visible}
@@ -1315,7 +1320,7 @@ const ph = (name) => ({
 });
 
 const GIP_KIND = 'Grossinfrastrukturprojekt';
-const gip = (id, name, cx, cy, card) => ({ id, gip:true, name, box:[cx - 48, cy - 48, 96, 96], card:Object.assign({ kind:GIP_KIND, cta:CTA_DEFAULT }, card) });
+const gip = (id, name, cx, cy, card, r = 48) => ({ id, gip:true, name, box:[cx - r, cy - r, 2 * r, 2 * r], card:Object.assign({ kind:GIP_KIND, cta:CTA_DEFAULT }, card) });
 const GIP_ICON = '<svg viewBox="0 0 31 31" aria-hidden="true"><path d="M10.0749 2.54035L2.53989 10.0753C-0.170216 12.7855 -0.170215 17.1794 2.53989 19.8895L10.0749 27.4245C12.785 30.1346 17.1789 30.1346 19.889 27.4245L27.424 19.8895C30.1341 17.1794 30.1341 12.7855 27.424 10.0754L19.889 2.54035C17.1789 -0.169752 12.785 -0.169754 10.0749 2.54035Z" fill="#0072BA"/><path d="M15.109 10.3008H15.0297C12.4434 10.3008 10.3467 12.3974 10.3467 14.9838C10.3467 17.5701 12.4434 19.6668 15.0297 19.6668H15.109C17.6954 19.6668 19.792 17.5701 19.792 14.9838C19.792 12.3974 17.6954 10.3008 15.109 10.3008Z" fill="#0072BA"/><path d="M16.0908 19.6602H13.9951V16.3164H16.0908V19.6602Z" fill="#fff"/><path d="M13.6904 16.0449H10.3457V13.9473H13.6904V16.0449Z" fill="#fff"/><path d="M19.7148 13.9473V16.0449H16.3672V13.9473H19.7148Z" fill="#fff"/><path d="M16.0908 13.6446H13.9951V10.3008H16.0908V13.6446Z" fill="#fff"/></svg>';
 /* Klickbare Elemente. go: fährt in einen Cluster · card: öffnet die Karte · rot: Drehung in Grad.
    Elemente der Landschaft stehen unter "overview", die der Detailbilder unter der Cluster-ID. */
@@ -1331,7 +1336,52 @@ const NODES = {
     { id:'c-sich',   go:'sicherheit', name:'Sicherheit und Aerospace',       box:[402,758,198,38] },
     { id:'c-proz',   go:'prozess',    name:'Prozess- und Verfahrenstechnik', box:[2069,872,255,38] },
     { id:'c-enab',   go:'enabling',   name:'Enabling Technologies',          box:[881,1028,177,38] },
-    { id:'c-fert',   go:'fertigung',  name:'Fertigungstechnik',              box:[1330,1418,161,38] }
+    { id:'c-fert',   go:'fertigung',  name:'Fertigungstechnik',              box:[1330,1418,161,38] },
+    gip('gip-um1', 'Pumpspeicherkraftwerk', 1262, 478, {
+      heading:'Speicher für erneuerbare Energie',
+      text:['Beispielprojekt: Ein Pumpspeicherkraftwerk mit Staumauer speichert Strom aus Wind und Sonne und gibt ihn bei Bedarf wieder ab. Turbinen, Pumpen, Generatoren und Leittechnik stammen von Schweizer Herstellern.'],
+      sub:'Flexibilität für ein Stromnetz mit viel erneuerbarer Energie.',
+      text2:['Solche Anlagen sind über Jahrzehnte im Betrieb und werden laufend modernisiert.'] }, 17),
+    gip('gip-um2', 'Solarpark mit Netzanschluss', 1412, 505, {
+      heading:'Sonnenstrom in grossem Massstab',
+      text:['Beispielprojekt: Ein grosser Solarpark mit Umspannwerk speist Strom ins Hochspannungsnetz. Wechselrichter, Netztechnik und Überwachungssysteme sorgen für einen stabilen Betrieb.'],
+      sub:'Energietechnik für die Energiewende.',
+      text2:['Die Anlage zeigt, wie Maschinen-, Elektro- und Metallindustrie zusammenspielen.'] }, 17),
+    gip('gip-co1', 'Flughafen-Ausbau', 1262, 885, {
+      heading:'Infrastruktur für Reisende und Fracht',
+      text:['Beispielprojekt: Der Ausbau eines Flughafens mit neuer Piste, Hangars und Terminal erhöht Kapazität und Sicherheit. Gebäudetechnik, Gepäck- und Frachtsysteme sowie Sicherheitstechnik kommen aus der Schweizer Industrie.'],
+      sub:'Technik für sicheren und effizienten Betrieb.',
+      text2:['Solche Projekte umfassen oft mehrere Jahre Planung und Bau.'] }, 17),
+    gip('gip-co2', 'Bahnknoten mit Bahnhof', 1448, 795, {
+      heading:'Schiene als Rückgrat der Mobilität',
+      text:['Beispielprojekt: Ein neuer Bahnknoten verbindet Fern- und Regionalverkehr in einem modernen Bahnhof. Antriebe, Leit- und Sicherungstechnik sowie Gebäudetechnik sorgen für einen zuverlässigen Betrieb.'],
+      sub:'Verkehrsinfrastruktur mit Schweizer Technik.',
+      text2:['Pünktlichkeit und Verfügbarkeit stehen im Zentrum der Planung.'] }, 17),
+    gip('gip-te1', 'Rechenzentrum und Medtech-Campus', 2085, 800, {
+      heading:'Anwendungen von morgen',
+      text:['Beispielprojekt: Ein Campus bündelt Rechenzentrum, Entwicklungslabors und Produktion für Medizintechnik. Sensorik, Präzisionsteile und Automatisierung stammen von Schweizer Zulieferern.'],
+      sub:'Technologie nutzende Branchen treiben Innovation voran.',
+      text2:['Der Campus zeigt, wie Anwender und Hersteller gemeinsam entwickeln.'] }, 17),
+    gip('gip-tr1', 'Forschungs- und Innovationscampus', 662, 1055, {
+      heading:'Wissen trifft Industrie',
+      text:['Beispielprojekt: Ein Innovationscampus verbindet Hochschulen, Forschungsinstitute und Unternehmen an einem Standort. Gemeinsame Labore und Pilotanlagen beschleunigen den Weg von der Idee zum Produkt.'],
+      sub:'Forschung und Industrie unter einem Dach.',
+      text2:['Solche Campus-Projekte stärken den Technologiestandort Schweiz langfristig.'] }, 17),
+    gip('gip-zu1', 'Zuliefer- und Logistikzentrum', 880, 1225, {
+      heading:'Drehscheibe für Zulieferer',
+      text:['Beispielprojekt: Ein gemeinsames Zentrum für Zulieferer und Dienstleister bündelt Fertigung, Lager und Logistik. Kurze Wege und digitale Schnittstellen machen die Lieferkette schneller und robuster.'],
+      sub:'Verlässliche Zulieferketten für die Industrie.',
+      text2:['Die Anlage bedient mehrere Sektoren gleichzeitig.'] }, 17),
+    gip('gip-mo1', 'Automatisiertes Logistikzentrum', 1425, 1345, {
+      heading:'Automatisierung im grossen Stil',
+      text:['Beispielprojekt: Ein voll automatisiertes Hochregallager mit Fördertechnik und Robotik verbindet Produktion und Auslieferung. Montage-, Automatisierungs- und Systemtechnik aus der Schweiz steuern den gesamten Materialfluss.'],
+      sub:'Systemtechnik als Rückgrat moderner Logistik.',
+      text2:['Solche Anlagen werden modular geplant und lassen sich später erweitern.'] }, 17),
+    gip('gip-mb1', 'Verkehrsdrehscheibe Hafen und Bahn', 1960, 1135, {
+      heading:'Güter bewegen',
+      text:['Beispielprojekt: Hafen, Bahnanschluss und Verladekrane bilden zusammen eine Drehscheibe für den Güterverkehr. Antriebe, Hydraulik und Steuerungen sorgen für einen sicheren Umschlag.'],
+      sub:'Mobilität und Logistik greifen ineinander.',
+      text2:['Die Drehscheibe entlastet die Strasse und verbessert die Klimabilanz des Transports.'] }, 17)
   ],
   enabling: [
     { id:'semi', code:'SEMI', name:'Semiconductors', box:[1011,422,296,99],  card:ph('Semiconductors') },
@@ -1832,7 +1882,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
       const [gx, gy, gw, gh] = n.box;
       b.style.left = (gx / W * 100) + '%'; b.style.top = (gy / H * 100) + '%';
       b.style.width = (gw / W * 100) + '%'; b.style.height = (gh / H * 100) + '%';
-      b.setAttribute('aria-label', n.name + ' – ' + GIP_KIND + ', Details öffnen');
+      b.dataset.name = n.name; b.setAttribute('aria-label', n.name + ' – ' + GIP_KIND + ', Details öffnen');
       const pin = makePin(scene, gw, gh); pin.innerHTML = GIP_ICON; b.appendChild(pin);
       b.addEventListener('click', () => onNode(scene, n));
       return b;
@@ -2087,6 +2137,21 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
   let active = '';
   let lastBest = [];
   let calib = { on: false, id: '' };
+  /* Tooltip für Grossinfrastrukturprojekte (Maus/Fokus) */
+  (function () {
+    const t = document.createElement('div'); t.className = 'gtip'; t.setAttribute('aria-hidden', 'true');
+    $('#mapview').appendChild(t);
+    let cur = null;
+    const show = (b) => {
+      const n = b.dataset.name || ''; t.innerHTML = '<b>' + GIP_KIND + '</b>'; t.appendChild(document.createTextNode(n));
+      const r = b.getBoundingClientRect(); t.style.left = (r.left + r.width / 2) + 'px'; t.style.top = (r.top - 8) + 'px'; t.classList.add('on'); cur = b;
+    };
+    const hide = () => { t.classList.remove('on'); cur = null; };
+    document.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const b = e.target.closest && e.target.closest('.hs.gip'); if (b) show(b); else if (cur) hide(); });
+    document.addEventListener('focusin', (e) => { const b = e.target.closest && e.target.closest('.hs.gip'); if (b) show(b); });
+    document.addEventListener('focusout', hide);
+    document.addEventListener('pointerdown', hide); document.addEventListener('wheel', hide, { passive: true });
+  })();
   function updateDetails(cam = L.cam) {
     let best = 0, bestId = '';
     const all = [];
@@ -2114,6 +2179,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     if (world._wi !== wi) { world._wi = wi; world.classList.toggle('indetail', wi); }
     if (world._wf !== wf) { world._wf = wf; world.classList.toggle('fading', wf); }
     lastBest = all;
+    { const zi = cam.s / (homeCam().s || 1) >= 1.8; if (world._zi !== zi) { world._zi = zi; world.classList.toggle('zin', zi); } }
     if (sky) { /* Wolken liegen nur in der Übersicht über der Karte und blenden beim Hineinzoomen aus */
       const hs = homeCam().s || 1;
       const so = Math.max(0, Math.min(.99, 1 - (cam.s / hs - 1) * 1.6)).toFixed(2); if (sky._so !== so) { sky._so = so; sky.style.opacity = so; }
