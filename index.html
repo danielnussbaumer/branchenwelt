@@ -58,9 +58,9 @@ body.night #stage .vig,body.night .vig-m{background:radial-gradient(ellipse 78% 
 .pin{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;display:block}
 .ptx{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none}
 .ptx text{fill:#fff;font-family:var(--font);font-weight:500}
-.world>.hs.gip{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility 0s .4s}
+.world>.hs.gip{transform:scale(var(--gk,1));opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility 0s .4s}
 .world.zin>.hs.gip{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .4s ease}
-.world.zin.fading>.hs.gip,body[data-card="open"] .world.zin>.hs.gip,body[data-card="peek"] .world.zin>.hs.gip{visibility:hidden;pointer-events:none}
+body[data-card="open"] .world.zin>.hs.gip,body[data-card="peek"] .world.zin>.hs.gip,.world.zin.fading>.hs.gip{visibility:visible;pointer-events:auto}
 .gtip{position:fixed;left:0;top:0;z-index:12;pointer-events:none;padding:.45rem .7rem;border-radius:10px;background:#fff;color:#151515;font:500 12px/1.3 var(--font);box-shadow:0 4px 18px rgba(10,30,60,.25);opacity:0;transition:opacity .15s;white-space:nowrap;transform:translate(-50%,-100%)}
 .gtip.on{opacity:1}.gtip b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--blue)}
 .hs.pill.gip{background:none;border-radius:50%}.hs.gip .pin svg{display:block;width:100%;height:100%;overflow:visible;}
@@ -2179,6 +2179,7 @@ for (const list of Object.values(NODES)) for (const n of list) { if (n.card && n
     if (world._wi !== wi) { world._wi = wi; world.classList.toggle('indetail', wi); }
     if (world._wf !== wf) { world._wf = wf; world.classList.toggle('fading', wf); }
     lastBest = all;
+    { const gk = Math.min(1, 58 / (34 * L.w0 / SW * cam.s)).toFixed(3); if (world._gk !== gk) { world._gk = gk; world.style.setProperty('--gk', gk); } }
     { const zi = cam.s / (homeCam().s || 1) >= 1.8; if (world._zi !== zi) { world._zi = zi; world.classList.toggle('zin', zi); } }
     if (sky) { /* Wolken liegen nur in der Übersicht über der Karte und blenden beim Hineinzoomen aus */
       const hs = homeCam().s || 1;
