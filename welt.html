@@ -59,11 +59,11 @@ body.night #stage .vig,body.night .vig-m{background:radial-gradient(ellipse 78% 
 .ptx{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none}
 .ptx text{fill:#fff;font-family:var(--font);font-weight:500}
 .world>.hs.gip{transform:scale(var(--gk,1));opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility 0s .4s}
-.world.zin>.hs.gip{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .45s ease .3s}
+.world.zin>.hs.gip{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .6s ease .6s}
 body[data-card="open"] .world.zin>.hs.gip,body[data-card="peek"] .world.zin>.hs.gip,.world.zin.fading>.hs.gip{visibility:visible;pointer-events:auto}
 .gtip{position:fixed;left:0;top:0;z-index:12;pointer-events:none;padding:.45rem .7rem;border-radius:10px;background:#fff;color:#151515;font:500 12px/1.3 var(--font);box-shadow:0 4px 18px rgba(10,30,60,.25);opacity:0;transition:opacity .15s;white-space:nowrap;transform:translate(-50%,-100%)}
 .gtip.on{opacity:1}.gtip b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--blue)}
-.detail .hs.gip{opacity:0;transition:opacity .3s ease}.detail.open .hs.gip{opacity:1;transition:opacity .45s ease .55s}
+.detail .hs.gip{opacity:0;transition:opacity .3s ease}.detail.open .hs.gip{opacity:1;transition:opacity .6s ease .95s}
 .hs.pill.gip{background:none;border-radius:50%}
 .hs.gip{pointer-events:none!important}.hs.gip .pin path{pointer-events:visiblePainted}.hs.gip .pin svg{display:block;width:100%;height:100%;overflow:visible;}
 .hs .pi{position:absolute;pointer-events:none;overflow:hidden;display:block}
@@ -2154,9 +2154,10 @@ for (const sc of Object.keys(NODES)) { if (sc === 'overview') continue; for (con
     };
     const hide = () => { t.classList.remove('on'); cur = null; };
     document.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const b = e.target.closest && e.target.closest('.hs.gip'); if (b) show(b); else if (cur) hide(); });
-    document.addEventListener('focusin', (e) => { const b = e.target.closest && e.target.closest('.hs.gip'); if (b) show(b); });
+    document.addEventListener('focusin', (e) => { const b = e.target.closest && e.target.closest('.hs.gip'); if (b && b.matches(':focus-visible')) show(b); });
     document.addEventListener('focusout', hide);
     document.addEventListener('pointerdown', hide); document.addEventListener('wheel', hide, { passive: true });
+    document.addEventListener('pointermove', (e) => { if (cur && e.pointerType !== 'touch' && !(e.target.closest && e.target.closest('.hs.gip'))) hide(); }, { passive: true });
   })();
   function updateDetails(cam = L.cam) {
     let best = 0, bestId = '';
