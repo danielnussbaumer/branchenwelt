@@ -2022,6 +2022,17 @@ for (const sc of Object.keys(NODES)) { if (sc === 'overview') continue; for (con
     return c;
   }
   /* Pill-Text bleibt lesbar: am Desktop auf mindestens ~12 px, auf dem Handy deutlich grösser (Pille ca. 40 px hoch, max. 2,8x) (gut tippbar) vergrössern (um die Mitte) */
+  /* Gestapelte Schilder (Zulieferer / Enabling in den Sektoren): beim Vergrössern wächst der Abstand mit, damit sie sich nie berühren */
+  const STACK = { fz:['fz','fe'], fe:['fz','fe'], pz:['pz','pe'], pe:['pz','pe'], sz:['sz','se'], se:['sz','se'] };
+  function stackShift(b) {
+    const pr = STACK[b.dataset.node]; if (!pr) return 0;
+    const sc = b.dataset.scene, list = NODES[sc] || [];
+    const U = list.find((n) => n.id === pr[0]), D = list.find((n) => n.id === pr[1]); if (!U || !D) return 0;
+    const v = b._v || 1, ppu = byId[sc].place.k * L.w0 / SW * L.cam.s;
+    const d0 = (D.box[1] + D.box[3] / 2) - (U.box[1] + U.box[3] / 2), gapNat = D.box[1] - (U.box[1] + U.box[3]);
+    const need = (U.box[3] + D.box[3]) / 2 * v + Math.min(gapNat, 10 / ppu) - d0;
+    return need > .5 ? (b.dataset.node === pr[1] ? 1 : -1) * need / 2 : 0;
+  }
   let pillEls = null;
   function readable() {
     if (!L.w0) return;
@@ -2034,7 +2045,8 @@ for (const sc of Object.keys(NODES)) { if (sc === 'overview') continue; for (con
       const v = f > 1.02 ? +f.toFixed(2) : 1;
       b._v = v;
       /* In Bewegung nur billig per transform skalieren, in Ruhe (crisp) in echter Grösse */
-      const r = b._r || 1, tv = Math.abs(v / r - 1) > .01 ? 'scale(' + (v / r).toFixed(3) + ')' : '';
+      const r = b._r || 1, dsy = stackShift(b) - (b._sy || 0), ppu = k * L.w0 / SW * L.cam.s;
+      const tv = (Math.abs(dsy) > .3 ? 'translateY(' + (dsy * ppu / L.cam.s).toFixed(2) + 'px) ' : '') + (Math.abs(v / r - 1) > .01 ? 'scale(' + (v / r).toFixed(3) + ')' : '');
       if (b._t !== tv) { b._t = tv; b.style.transform = tv; }
     });
   }
@@ -2051,10 +2063,11 @@ for (const sc of Object.keys(NODES)) { if (sc === 'overview') continue; for (con
     if (!pillEls || !L.w0) return;
     pillEls.forEach((b) => {
       const v = b._v || 1;
-      if ((b._r || 1) === v) return;
+      const sy = stackShift(b);
+      if ((b._r || 1) === v && Math.abs((b._sy || 0) - sy) < .5) return;
       const g = b._g || (b._g = { l: parseFloat(b.style.left), t: parseFloat(b.style.top), w: parseFloat(b.style.width), h: parseFloat(b.style.height) });
       b.style.width = (g.w * v) + '%'; b.style.height = (g.h * v) + '%';
-      b.style.left = (g.l - g.w * (v - 1) / 2) + '%'; b.style.top = (g.t - g.h * (v - 1) / 2) + '%';
+      b.style.left = (g.l - g.w * (v - 1) / 2) + '%'; b.style.top = (g.t - g.h * (v - 1) / 2 + sy / byId[b.dataset.scene].h * 100) + '%'; b._sy = sy;
       const pn = b.querySelector('.pin');
       if (pn) { const sc = b.dataset.scene, kk = sc === 'overview' ? 1 : byId[sc].place.k; pn.style.transform = 'scale(' + (L.w0 / SW * kk * v) + ')'; }
       b._r = v; b._t = ''; b.style.transform = '';
