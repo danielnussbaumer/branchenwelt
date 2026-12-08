@@ -57,6 +57,13 @@ header{position:fixed;left:16px;top:16px;display:flex;gap:10px;align-items:cente
 #v3d .views{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 #v3d .btn.act{background:var(--blue);color:#fff}
 #load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;color:var(--ink-soft)}
+/* Tiefenunschärfe oben/unten (Miniatur-Look) und Wolken */
+.tilt{position:fixed;left:0;right:0;height:22%;pointer-events:none;z-index:1;backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px)}
+.tilt.t{top:0;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.tilt.b{bottom:0;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
+#world .wolke{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.92),rgba(255,255,255,.55) 55%,rgba(255,255,255,0));filter:blur(6px);transition:opacity .4s}
+@media (prefers-reduced-motion:no-preference){#world .wolke{animation:drift 60s ease-in-out infinite alternate}}
+@keyframes drift{to{translate:40px -12px}}
 @media (max-width:700px){.pill{font-size:11px;padding:6px 10px}.pill.title{font-size:13px}.badge b{font-size:13px}}
 @media (prefers-reduced-motion:reduce){#world .det,.pill,#v3d{transition:none}}
 </style>
@@ -66,6 +73,7 @@ header{position:fixed;left:16px;top:16px;display:flex;gap:10px;align-items:cente
   <div id="world"></div>
   <div id="labels"></div>
 </div>
+<div class="tilt t"></div><div class="tilt b"></div>
 <header><div class="badge"><b>Branchenwelt</b><span>Version 3 · 3D-Entwurf</span></div></header>
 <div id="hint">Ziehen zum Verschieben · Scrollen zum Zoomen · Bereich anklicken</div>
 <div class="ctrl">
@@ -112,6 +120,11 @@ addImg('img/umland.jpg', UMLAND.x, UMLAND.y, UMLAND.w, UMLAND.h);
 addImg('img/szene.jpg', 0, 0, SCENE.w, SCENE.h);
 for (const c of CLUSTERS) { c.img = addImg('img/detail_'+c.id+'.jpg', c.x, c.y, c.w*c.k, c.h*c.k, 'det'); c.img.loading = 'lazy'; }
 
+
+/* Wolken über Bergen und Umland (Weltkoordinaten), blenden beim Hineinzoomen aus */
+const WOLKEN = [[1280,520,260,90],[1420,470,200,70],[1050,620,170,55],[-600,300,420,140],[-1200,-200,520,170],[2600,-300,480,150],[3400,500,380,120],[600,-500,460,150],[4200,-900,600,180]];
+const wolken = WOLKEN.map(([x,y,w,h], i) => { const d = document.createElement('div'); d.className = 'wolke';
+  Object.assign(d.style, { left:(x-w/2)+'px', top:(y-h/2)+'px', width:w+'px', height:h+'px', animationDelay:(-i*7)+'s' }); world.appendChild(d); return d; });
 const byName = Object.fromEntries(CLUSTERS.map(c => [c.name, c]));
 const pills = [];
 function mkPill(p, wx, wy, kind, cl){
@@ -162,6 +175,7 @@ function render(){
     p.el.classList.toggle('hide', !vis || off);
     p.el.tabIndex = (vis && !off && (p.kind==='land' ? !!p.c : false)) ? 0 : -1;
   }
+  const wo = Math.max(0, Math.min(.9, (2.2 - s)/1.4)); for (const w of wolken) w.style.opacity = wo;
   document.getElementById('btn3d').classList.toggle('on', !!(focused && focused.glb));
 }
 function fitRect(x, y, w, h, pad=.92){
