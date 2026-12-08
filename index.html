@@ -2203,7 +2203,8 @@ for (const sc of Object.keys(NODES)) { if (sc === 'overview') continue; for (con
       if (o > best) { best = o; bestId = c.id; }
     }
     /* einmal geöffneter Bereich bleibt beim weiteren Hineinzoomen offen, solange er im Bild liegt (kein Zuklappen mehr) */
-    if (best <= .6 && lastActive) { const st = all.find((e) => e.id === lastActive); if (st && st.ok) { st.o = Math.max(st.o, .75); best = st.o; bestId = st.id; } }
+    const zout = cam.s < (updateDetails._s || 0) - 1e-4; updateDetails._s = cam.s;
+    if (best <= .6 && lastActive && !zout && cam.s / (homeCam().s || 1) > 2.5) { const st = all.find((e) => e.id === lastActive); if (st && st.ok) { st.o = Math.max(st.o, .75); best = st.o; bestId = st.id; } }
     /* Bereiche überlagern sich nie: neben dem stärksten bleibt höchstens, was ihm an Deckkraft übrig lässt (verhindert halbtransparente Mischungen) */
     for (const e of all) {
       if (e.id !== bestId) e.o = Math.min(e.o, Math.max(0, 1 - best * 3));   /* Nachbarn verschwinden früh: kein Durchscheinen eines anderen Bereichs */
